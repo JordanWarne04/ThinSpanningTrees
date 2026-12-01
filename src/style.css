@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-vue/tailwind.css";
+@import "katex/dist/katex.min.css";
+
+@theme inline {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #b42318;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f7f6f2;
+  --foreground: #292b28;
+  --primary: #b8512c;
+  --primary-foreground: #ffffff;
+  --secondary: #eeece5;
+  --muted-foreground: #6a6b63;
+  --border: #deddd5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    @apply m-0 bg-background font-sans text-foreground;
+    min-width: 320px;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+  }
+
+  ::selection {
+    background: #e8c8b7;
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto max-w-350 px-6 sm:px-10 lg:px-16;
+  }
+
+  .site-header {
+    @apply flex min-h-24 items-center justify-between gap-5 border-b;
+  }
+
+  .brand {
+    @apply inline-flex items-center gap-3 text-[10px] font-semibold tracking-[0.16em] sm:text-xs;
+  }
+
+  .nav-link {
+    @apply text-sm text-muted-foreground transition-colors hover:text-foreground;
+  }
+
+  .hero {
+    @apply grid items-center gap-8 py-16 sm:py-20 lg:min-h-175 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-20;
+  }
+
+  .hero-copy {
+    @apply relative z-10;
+  }
+
+  .eyebrow {
+    @apply mb-7 flex items-center gap-3 text-[10px] font-medium tracking-[0.18em] text-muted-foreground sm:text-[11px];
+  }
+
+  .eyebrow-line {
+    @apply h-px w-7 bg-primary;
+  }
+
+  h1 {
+    @apply font-serif font-normal tracking-[-0.06em];
+    font-size: clamp(4.5rem, 7.6vw, 7.3rem);
+    line-height: 1.03;
+  }
+
+  h1 em {
+    @apply font-normal text-primary;
+  }
+
+  .hero-description {
+    @apply mt-7 max-w-100 text-lg leading-relaxed text-muted-foreground;
+  }
+
+  .hero-note {
+    @apply mt-3 text-sm text-muted-foreground;
+  }
+
+  .graph-figure {
+    @apply mx-auto w-full max-w-135;
+  }
+
+  .figure-label {
+    @apply flex items-center justify-between px-6 font-mono text-[9px] tracking-widest text-muted-foreground;
+  }
+
+  .graph-illustration {
+    @apply my-3 block h-auto w-full overflow-visible;
+  }
+
+  .graph-orbit {
+    fill: none;
+    stroke: var(--border);
+    stroke-dasharray: 2 7;
+    stroke-width: 0.8;
+  }
+
+  .graph-background {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .graph-tree {
+    fill: none;
+    stroke: var(--primary);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .graph-vertices {
+    fill: var(--background);
+    stroke: var(--primary);
+    stroke-width: 2;
+  }
+
+  .graph-halo {
+    fill: none;
+    stroke: var(--primary);
+    stroke-opacity: 0.2;
+  }
+
+  .legend-line {
+    @apply inline-block h-0.5 w-4;
+  }
+
+  .project-note {
+    @apply grid gap-7 border-t py-10 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-12;
+  }
+
+  .section-number {
+    @apply self-start pt-1.5 font-mono text-[10px] text-primary;
+  }
+
+  .project-note h2 {
+    @apply max-w-80 font-serif text-2xl leading-snug tracking-tight;
+  }
+
+  .project-summary {
+    @apply flex max-w-110 flex-col gap-4;
+  }
+
+  .project-summary p {
+    @apply text-sm leading-7 text-muted-foreground;
+  }
+
+  .site-footer {
+    @apply flex flex-col justify-between gap-3 border-t py-6 text-[11px] leading-relaxed text-muted-foreground sm:flex-row sm:gap-6;
+  }
+
+  .skip-link {
+    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-md bg-foreground px-4 py-3 text-sm text-background focus:translate-y-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
