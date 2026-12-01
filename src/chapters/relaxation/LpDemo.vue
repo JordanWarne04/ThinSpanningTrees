@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="figure-panel" role="group" aria-label="Interactive Held-Karp relaxation demo">
     <div class="figure-label" aria-hidden="true">
-      <span>FIG. 04</span>
+      <span>FIG. 05</span>
       <span>FRACTIONS OF A JOURNEY</span>
     </div>
 

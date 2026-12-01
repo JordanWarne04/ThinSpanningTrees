@@ -104,17 +104,19 @@ const sectionMotion = computed(() => ({
 
     <div class="chapter-prose mt-10">
       <p>
-        Now watch the recipe collapse under asymmetry. In a directed world, even degree
-        is the wrong currency: a journey must <em>enter</em> each city exactly as often
-        as it <em>leaves</em>, so what needs balancing is
-        <MathExpression expr="\deg^{+}(v) = \deg^{-}(v)" />, in-degree against
-        out-degree, not parity. There is no matching trick for that. Worse, with
-        one-way costs the triangle inequality may hold in one direction and fail in
-        the other, so a shortcut is no longer guaranteed to be short. The tree is
-        still the right skeleton, but it must be chosen far more carefully: it has to
-        cooperate, on every cut, with the fractional shadow
-        <MathExpression expr="x^*" /> from the relaxation. That property has a name:
-        thinness. It is the subject of the next chapter.
+        Now watch where the recipe breaks under asymmetry. The triangle inequality
+        itself survives: metric ATSP assumes its directed form, and shortcutting an
+        Eulerian walk works exactly as before. What breaks is the role of parity. A
+        directed journey must <em>enter</em> each city exactly as often as it
+        <em>leaves</em>, so the currency is balance,
+        <MathExpression expr="\deg^{+}(v) = \deg^{-}(v)" />, not evenness, and pairing
+        up odd corners with a matching has no directed counterpart. A spanning tree can
+        be oriented, but nothing guarantees its in- and out-degrees line up; repairing
+        the imbalance means adding a directed <em>circulation</em> on top of the tree,
+        and for an arbitrary tree that circulation can be ruinously expensive. It is
+        cheap precisely when the tree, on every cut, uses few edges compared to what
+        the fractional shadow <MathExpression expr="x^*" /> ships across that cut.
+        That property has a name: thinness. It is the subject of the next chapter.
       </p>
     </div>
   </motion.section>

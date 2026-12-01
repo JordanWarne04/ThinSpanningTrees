@@ -7,14 +7,22 @@ afterEach(() => {
 })
 
 describe('landing page', () => {
-  it('introduces the subject and makes the unfinished status explicit', () => {
+  it('introduces the subject and opens with the tree paradox', () => {
     const wrapper = mount(App)
 
     expect(wrapper.findAll('h1')).toHaveLength(1)
     expect(wrapper.get('h1').text()).toBe('The Art of Being Thin.')
     expect(wrapper.text()).toContain('Asymmetric Travelling Salesman Problem')
-    expect(wrapper.text()).toContain('Work in progress')
+    expect(wrapper.text()).toContain('Why a tree helps with a problem about circles')
     expect(wrapper.get('svg[role="img"] desc').text()).toContain('A fixed illustration')
+
+    const characters = wrapper.findAll('#project button[aria-pressed]')
+    expect(characters).toHaveLength(3)
+    expect(characters.map(b => b.text())).toEqual([
+      expect.stringContaining('THE TOUR'),
+      expect.stringContaining('THE SHADOW'),
+      expect.stringContaining('THE TREE'),
+    ])
 
     wrapper.unmount()
   })

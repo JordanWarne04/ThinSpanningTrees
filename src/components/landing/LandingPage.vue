@@ -2,8 +2,9 @@
 import { ArrowDown } from '@lucide/vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { motion } from 'motion-v'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import ChapterRoadmap from './ChapterRoadmap.vue'
+import CharactersFigure from './CharactersFigure.vue'
 import GraphIllustration from './GraphIllustration.vue'
 
 const reducedMotion = usePreferredReducedMotion()
@@ -43,20 +44,37 @@ const reducedMotion = usePreferredReducedMotion()
     <GraphIllustration />
   </section>
 
-  <section id="project" class="project-note" aria-labelledby="project-title">
-    <div class="flex items-center gap-3">
+  <section id="project" class="chapter" aria-labelledby="project-title">
+    <div class="chapter-heading">
       <span class="section-number" aria-hidden="true">01 /</span>
-      <h2 id="project-title">Good ideas start with a few connections.</h2>
+      <h2 id="project-title">Why a tree, of all things?</h2>
     </div>
-    <div class="project-summary">
-      <Badge variant="outline" class="w-fit gap-2 rounded-full border-primary/25 px-3 py-1 text-primary">
-        <span class="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-        Work in progress
-      </Badge>
+    <div class="chapter-prose">
       <p>
-        The article begins below with the problem itself. Visual explanations,
-        mathematical stories, and browser-based experiments will grow around it.
+        A travelling salesman wants a circle: leave home, visit every city once,
+        return. One of the strongest tools known for building that journey is the
+        <strong>spanning tree</strong>, an object that by definition contains no
+        circle. Why a tree helps with a problem about circles is the subject of
+        this article.
       </p>
+      <p>
+        Three objects come back in every chapter, shown here on the same ten cities:
+      </p>
+    </div>
+
+    <CharactersFigure />
+
+    <div class="chapter-prose mt-10">
+      <p>
+        The <strong>tour</strong> is the goal, but computing it directly is hopeless
+        at any realistic size. The <strong>shadow</strong>, the optimum of a linear
+        relaxation, is cheap to compute, but it may split a journey into fractions
+        that no traveller can follow. The <strong>tree</strong> sits in between: also
+        cheap, connected to every city, and, if chosen so that it stays close to the
+        shadow on every cut, it can be converted into a good tour. Trees with that
+        property are called <em>thin</em>, and they are where this article is headed.
+      </p>
+      <ChapterRoadmap />
     </div>
   </section>
 </template>

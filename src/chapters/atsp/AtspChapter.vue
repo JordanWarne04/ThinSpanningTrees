@@ -117,7 +117,7 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
 
     <figure class="figure-panel">
       <div class="figure-label" aria-hidden="true">
-        <span>FIG. 02</span>
+        <span>FIG. 03</span>
         <span>THE PRICE OF CERTAINTY</span>
       </div>
       <BruteForceChart />
@@ -130,7 +130,7 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
 
     <div class="figure-panel" role="group" aria-labelledby="brute-force-lab-title">
       <div class="figure-label" aria-hidden="true">
-        <span>FIG. 03</span>
+        <span>FIG. 04</span>
         <span>TRY IT YOURSELF</span>
       </div>
       <p id="brute-force-lab-title" class="mt-4 text-sm text-foreground">

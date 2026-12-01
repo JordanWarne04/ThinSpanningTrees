@@ -98,7 +98,7 @@ function endDrag(): void {
 <template>
   <div class="figure-panel" role="group" aria-label="Interactive Christofides demo">
     <div class="figure-label" aria-hidden="true">
-      <span>FIG. 06</span>
+      <span>FIG. 07</span>
       <span>FROM TREE TO TOUR</span>
     </div>
 

@@ -36,7 +36,7 @@ function oddLabel(position: number): string {
 <template>
   <figure class="my-4">
     <div class="figure-label" aria-hidden="true">
-      <span>FIG. 05</span>
+      <span>FIG. 06</span>
       <span>WHY THE HALF</span>
     </div>
     <div

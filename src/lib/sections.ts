@@ -8,7 +8,7 @@ export interface ArticleSection {
 
 export const SECTIONS: ArticleSection[] = [
   { id: 'hero', number: '00', title: 'The Art of Being Thin' },
-  { id: 'project', number: '01', title: 'A few connections' },
+  { id: 'project', number: '01', title: 'Why a tree, of all things?' },
   { id: 'the-problem', number: '02', title: 'Every road has a direction' },
   { id: 'complexity', number: '03', title: 'The factorial wall' },
   { id: 'relaxation', number: '04', title: 'If you can\'t be exact, relax' },
