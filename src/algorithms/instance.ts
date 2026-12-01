@@ -31,6 +31,44 @@ export function euclideanCosts(points: Point[]): number[][] {
   }))
 }
 
+/** Shortest-path metric closure (Floyd-Warshall), ensuring the directed triangle inequality. */
+export function metricClosure(cost: number[][]): number[][] {
+  const n = cost.length
+  const dist = cost.map(row => [...row])
+  for (let k = 0; k < n; k += 1) {
+    for (let i = 0; i < n; i += 1) {
+      for (let j = 0; j < n; j += 1) {
+        const via = dist[i]![k]! + dist[k]![j]!
+        if (via < dist[i]![j]!) {
+          dist[i]![j] = via
+        }
+      }
+    }
+  }
+  return dist
+}
+
+/** Check non-negativity, zero diagonal, and the directed triangle inequality. */
+export function isMetric(cost: number[][], epsilon = 1e-9): boolean {
+  const n = cost.length
+  for (let u = 0; u < n; u += 1) {
+    if (cost[u]![u] !== 0) {
+      return false
+    }
+    for (let v = 0; v < n; v += 1) {
+      if (cost[u]![v]! < -epsilon) {
+        return false
+      }
+      for (let w = 0; w < n; w += 1) {
+        if (cost[u]![w]! > cost[u]![v]! + cost[v]![w]! + epsilon) {
+          return false
+        }
+      }
+    }
+  }
+  return true
+}
+
 /**
  * Generate a deterministic instance: cities scattered in the unit square,
  * cost = Euclidean distance, surcharged when the destination lies uphill.

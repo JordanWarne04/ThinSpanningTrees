@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, TableOfContents, X } from '@lucide/vue'
 import { onKeyStroke, useEventListener, usePreferredReducedMotion } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import AtspChapter from '@/chapters/atsp/AtspChapter.vue'
+import CirculationChapter from '@/chapters/circulation/CirculationChapter.vue'
 import RelaxationChapter from '@/chapters/relaxation/RelaxationChapter.vue'
 import ThinnessChapter from '@/chapters/thinness/ThinnessChapter.vue'
 import TreesChapter from '@/chapters/trees/TreesChapter.vue'
@@ -72,6 +73,7 @@ onKeyStroke(['ArrowRight', 'ArrowLeft'], (event) => {
         <RelaxationChapter />
         <TreesChapter />
         <ThinnessChapter />
+        <CirculationChapter />
       </main>
       <aside v-if="!presenting" class="toc-rail hidden xl:block">
         <div class="sticky top-10">

@@ -3,12 +3,13 @@
 A client-side educational website about thin spanning trees and their application
 to the Asymmetric Travelling Salesman Problem (ATSP).
 
-Currently: a responsive landing page plus the first four article chapters,
+Currently: a responsive landing page plus the first five article chapters,
 covering the ATSP definition and complexity (with an interactive runtime
 visualisation), the Held-Karp LP relaxation solved live in the browser by
-GLPK/WebAssembly, Christofides' algorithm on a draggable instance, and
-thin spanning trees with unweighted and LP-weighted cut explorers. The
-site has a sticky table of contents and a fullscreen presentation mode.
+GLPK/WebAssembly, Christofides' algorithm on a draggable instance, thin
+spanning trees with unweighted and LP-weighted cut explorers, and the full
+thin-tree rounding pipeline via directed circulation. The site has a sticky
+table of contents and a fullscreen presentation mode.
 The landing-page graph is fixed artwork, not computed algorithm output.
 
 ## Development
@@ -35,6 +36,7 @@ npm run preview     # Serve the production build locally
 src/
   algorithms/         # Pure mathematical computations (no Vue, no DOM)
     christofides.ts   # 3/2-approximation pipeline for symmetric TSP
+    circulation.ts    # Thin-tree rounding: orientation, circulation LP, Eulerian walk, shortcut
     complexity.ts     # Operation counts for exact ATSP algorithms
     exactTour.ts      # Optimal tour by branch and bound (small n)
     heldKarpLp.ts     # Held-Karp LP builder for glpk.js (explicit cuts)
@@ -44,6 +46,7 @@ src/
     thinness.ts       # Cut evaluation, exhaustive worst-cut search, thinness
   chapters/
     atsp/             # Chapter: problem definition, complexity, runtime chart
+    circulation/      # Chapter: thin-tree rounding, Hoffman's theorem, tree comparison
     relaxation/       # Chapter: Held-Karp LP with live in-browser solve
     thinness/         # Chapter: cuts, thinness, unweighted and shadow explorers
     trees/            # Chapter: Christofides recipe on a draggable instance
