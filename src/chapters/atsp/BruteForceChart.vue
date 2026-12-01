@@ -93,7 +93,7 @@ const option: EChartsCoreOption = {
   },
   series: [
     {
-      name: 'Brute force · (n−1)! tours',
+      name: 'Brute force (n−1)! tours',
       type: 'line',
       data: secondsSeries(bruteForceOperations),
       showSymbol: false,
@@ -112,7 +112,7 @@ const option: EChartsCoreOption = {
       },
     },
     {
-      name: 'Held–Karp · n²2ⁿ steps',
+      name: 'Held-Karp n²2ⁿ steps',
       type: 'line',
       data: secondsSeries(heldKarpOperations),
       showSymbol: false,
@@ -146,6 +146,6 @@ onBeforeUnmount(() => {
     role="img"
     aria-label="Log-scale chart of estimated solve time against number of cities.
       Brute force crosses one year at about 20 cities and exceeds the age of the
-      universe near 27, while Held–Karp stays under an hour across the whole range."
+      universe near 27, while Held-Karp stays under an hour across the whole range."
   />
 </template>

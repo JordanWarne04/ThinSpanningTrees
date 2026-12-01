@@ -1,0 +1,66 @@
+/** Random ATSP instances with geometric, asymmetric costs. Pure: no Vue, no DOM. */
+import { mulberry32 } from './random.ts'
+
+export interface Point {
+  x: number
+  y: number
+}
+
+export interface AtspInstance {
+  n: number
+  /** Positions in the unit square, for drawing. */
+  points: Point[]
+  /** Elevation in [0, 1] per city; climbing costs extra. */
+  elevation: number[]
+  /** cost[u][v] > 0 for u ≠ v; diagonal is 0. Generally cost[u][v] ≠ cost[v][u]. */
+  cost: number[][]
+}
+
+const MARGIN = 0.08
+const MIN_DISTANCE = 0.26
+/** Extra cost factor per unit of climb; the source of asymmetry. */
+const CLIMB_PENALTY = 1.1
+
+/**
+ * Generate a deterministic instance: cities scattered in the unit square,
+ * cost = Euclidean distance, surcharged when the destination lies uphill.
+ */
+export function generateInstance(n: number, seed: number): AtspInstance {
+  if (!Number.isInteger(n) || n < 3 || n > 16) {
+    throw new RangeError(`instance size must be an integer in [3, 16], got ${n}`)
+  }
+  const random = mulberry32(seed)
+
+  const points: Point[] = []
+  let minDistance = MIN_DISTANCE
+  let attempts = 0
+  while (points.length < n) {
+    const candidate = {
+      x: MARGIN + random() * (1 - 2 * MARGIN),
+      y: MARGIN + random() * (1 - 2 * MARGIN),
+    }
+    const tooClose = points.some(p => Math.hypot(p.x - candidate.x, p.y - candidate.y) < minDistance)
+    if (!tooClose) {
+      points.push(candidate)
+    }
+    attempts += 1
+    if (attempts > 200) {
+      // Relax the spacing requirement rather than looping forever.
+      minDistance *= 0.8
+      attempts = 0
+    }
+  }
+
+  const elevation = Array.from({ length: n }, () => random())
+
+  const cost = points.map((from, u) => points.map((to, v) => {
+    if (u === v) {
+      return 0
+    }
+    const distance = Math.hypot(from.x - to.x, from.y - to.y)
+    const climb = Math.max(0, elevation[v]! - elevation[u]!)
+    return Math.max(1, Math.round(100 * distance * (1 + CLIMB_PENALTY * climb)))
+  }))
+
+  return { n, points, elevation, cost }
+}

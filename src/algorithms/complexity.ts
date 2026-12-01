@@ -33,7 +33,7 @@ export function bruteForceOperations(n: number): number {
   return tourCount(n) * n
 }
 
-/** Held–Karp dynamic programming: Θ(n² · 2ⁿ) operations. */
+/** Held-Karp dynamic programming: Θ(n² 2ⁿ) operations. */
 export function heldKarpOperations(n: number): number {
   assertCityCount(n)
   return n * n * 2 ** n

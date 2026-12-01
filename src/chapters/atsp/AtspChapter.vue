@@ -67,11 +67,11 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
         costs the same as coming back. That broken symmetry gives the problem its name.
       </p>
       <div class="definition-card">
-        <p class="definition-title">Definition — Asymmetric Travelling Salesman Problem</p>
+        <p class="definition-title">Definition: Asymmetric Travelling Salesman Problem</p>
         <p>
           Given <MathExpression expr="n" /> cities and a cost
-          <MathExpression expr="c(u, v) \ge 0" /> for each ordered pair — where
-          <MathExpression expr="c(u, v)" /> and <MathExpression expr="c(v, u)" /> may differ —
+          <MathExpression expr="c(u, v) \ge 0" /> for each ordered pair, where
+          <MathExpression expr="c(u, v)" /> and <MathExpression expr="c(v, u)" /> may differ,
           find a tour that visits every city exactly once and returns to its start, of minimum
           total cost:
         </p>
@@ -82,10 +82,10 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
       </div>
       <p>
         When <MathExpression expr="c(u, v) = c(v, u)" /> for every pair, this is the classical
-        symmetric TSP — so ATSP is at least as hard. The asymmetry is not a technicality: it breaks
+        symmetric TSP, so ATSP is at least as hard. The asymmetry is not a technicality: it breaks
         the geometric structure that classical tools rely on, and for decades it kept the best
         approximation guarantees far behind the symmetric case. Thin spanning trees are the idea
-        that eventually broke that barrier — but first, let's see why brute force is hopeless.
+        that eventually broke that barrier. But first, let's see why brute force is hopeless.
       </p>
     </div>
   </motion.section>
@@ -103,10 +103,10 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
     <div class="chapter-prose">
       <p>
         ATSP is NP-hard: nobody knows a polynomial-time algorithm, and its decision version is
-        NP-complete. The naive attack fixes a home city and tries every ordering of the rest —
+        NP-complete. The naive attack fixes a home city and tries every ordering of the rest:
         <MathExpression expr="(n-1)!" /> tours, each costing <MathExpression expr="n" /> additions.
-        The best known exact algorithm, Held–Karp dynamic programming from 1962, needs
-        <MathExpression expr="\Theta(n^2 \, 2^n)" /> steps — an enormous improvement that is
+        The best known exact algorithm, Held-Karp dynamic programming from 1962, needs
+        <MathExpression expr="\Theta(n^2 \, 2^n)" /> steps, an enormous improvement that is
         still exponential.
       </p>
       <p>
@@ -134,8 +134,8 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
         <span>TRY IT YOURSELF</span>
       </div>
       <p id="brute-force-lab-title" class="mt-4 text-sm text-foreground">
-        Drag to choose a number of cities — <strong class="text-primary">{{ n }}</strong> —
-        and see what certainty would cost.
+        Drag to choose a number of cities, currently
+        <strong class="text-primary">{{ n }}</strong>, and see what certainty would cost.
       </p>
       <Slider
         v-model="cities"
@@ -157,7 +157,7 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
           </dd>
         </div>
         <div>
-          <dt class="stat-label">HELD–KARP</dt>
+          <dt class="stat-label">HELD-KARP</dt>
           <dd class="stat-value">
             <template v-if="heldKarpTime.exponent">10<sup>{{ heldKarpTime.exponent }}</sup></template>{{ heldKarpTime.text }}
           </dd>

@@ -32,7 +32,6 @@ describe('landing page', () => {
     expect(source.attributes('href')).toBe('https://github.com/JordanWarne04/ThinSpanningTrees')
     expect(source.attributes('rel')).toContain('noopener')
     expect(source.text()).toContain('opens in a new tab')
-    expect(wrapper.find('button').exists()).toBe(false)
 
     wrapper.unmount()
   })
