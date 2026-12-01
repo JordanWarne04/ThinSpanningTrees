@@ -4,6 +4,7 @@ import { onKeyStroke, useEventListener, usePreferredReducedMotion } from '@vueus
 import { computed, ref } from 'vue'
 import AtspChapter from '@/chapters/atsp/AtspChapter.vue'
 import RelaxationChapter from '@/chapters/relaxation/RelaxationChapter.vue'
+import TreesChapter from '@/chapters/trees/TreesChapter.vue'
 import LandingPage from '@/components/landing/LandingPage.vue'
 import SiteFooter from '@/components/layout/SiteFooter.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
@@ -68,6 +69,7 @@ onKeyStroke(['ArrowRight', 'ArrowLeft'], (event) => {
         <LandingPage />
         <AtspChapter />
         <RelaxationChapter />
+        <TreesChapter />
       </main>
       <aside v-if="!presenting" class="toc-rail hidden xl:block">
         <div class="sticky top-10">
