@@ -3,9 +3,10 @@
 A client-side educational website about thin spanning trees and their application
 to the Asymmetric Travelling Salesman Problem (ATSP).
 
-Currently a responsive landing page and project foundation only. Chapters,
-interactive experiments, and mathematical algorithms are intentionally not implemented.
-The landing-page graph is fixed artwork, not computed algorithm output.
+Currently: a responsive landing page plus the first article chapter — the ATSP
+definition, its complexity, and an interactive visualisation of what exact
+solving costs on current hardware. The landing-page graph is fixed artwork,
+not computed algorithm output.
 
 ## Development
 
@@ -29,20 +30,24 @@ npm run preview     # Serve the production build locally
 
 ```text
 src/
-  algorithms/         # Future pure mathematical computations (empty for now)
-  chapters/           # Future article chapters (empty for now)
+  algorithms/         # Pure mathematical computations (no Vue, no DOM)
+    complexity.ts     # Operation counts for exact ATSP algorithms
+  chapters/
+    atsp/             # Chapter: problem definition, complexity, runtime chart
   components/
-    landing/          # Landing page and its fixed graph illustration
+    landing/          # Hero section and its fixed graph illustration
+    layout/           # Site header and footer
+    math/             # KaTeX rendering wrapper
     ui/               # Generated shadcn-vue components
-  lib/                # Shared UI utility and browser-library configuration
-  App.vue             # Application root
+  lib/                # Shared formatting, ECharts setup, solver loader
+  App.vue             # Application root: page shell and chapter order
   main.ts             # Browser entry
   style.css           # Tailwind, theme, local KaTeX styles, responsive layout
-tests/                # Vitest component tests and browser API setup
+tests/                # Vitest unit and component tests, browser API stubs
 public/               # Static assets
 ```
 
-Keep future algorithms independent of Vue and DOM APIs; chapters compose those
+Keep algorithms independent of Vue and DOM APIs; chapters compose those
 algorithms with visual components. There is no router, global store, backend,
 database, or authentication.
 
@@ -56,15 +61,16 @@ database, or authentication.
   `npx shadcn-vue@latest add <component>`. Configuration is in `components.json`.
 - **Lucide:** icons from `@lucide/vue`.
 - **D3.js:** SVG path generation for the fixed landing-page illustration.
-- **Motion for Vue + VueUse:** a short entrance animation, respecting the
-  operating system's reduced-motion preference. VueUse is also available for
-  future scroll-based storytelling.
-- **KaTeX:** installed with locally bundled CSS and fonts. When rendering future
-  notation, use `katex.render` with `trust: false` (the default); do not enable
-  trusted HTML for user input.
+- **Motion for Vue + VueUse:** hero entrance and scroll-triggered chapter
+  reveals (`whileInView`), respecting the operating system's reduced-motion
+  preference.
+- **KaTeX:** mathematical notation via `src/components/math/MathExpression.vue`,
+  with locally bundled CSS and fonts. Keep `trust: false` (the default) and never
+  render user input.
 - **Apache ECharts:** `src/lib/echarts.ts` registers line/scatter charts, grid,
-  tooltips, and the canvas renderer. Import this entry when adding plots;
-  dispose instances on unmount and resize them when their container changes.
+  legend, mark lines, tooltips, and the canvas renderer. Import this entry when
+  adding plots; dispose instances on unmount and resize them when their
+  container changes (see `src/chapters/atsp/BruteForceChart.vue`).
 - **Graphology + ml-matrix:** installed with their TypeScript definitions, ready
   for browser-based graph and matrix computations.
 - **glpk.js:** `src/lib/solver.ts` lazily initializes the browser/Web Worker
