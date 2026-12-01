@@ -3,10 +3,11 @@
 A client-side educational website about thin spanning trees and their application
 to the Asymmetric Travelling Salesman Problem (ATSP).
 
-Currently: a responsive landing page plus the first three article chapters,
+Currently: a responsive landing page plus the first four article chapters,
 covering the ATSP definition and complexity (with an interactive runtime
 visualisation), the Held-Karp LP relaxation solved live in the browser by
-GLPK/WebAssembly, and Christofides' algorithm on a draggable instance. The
+GLPK/WebAssembly, Christofides' algorithm on a draggable instance, and
+thin spanning trees with unweighted and LP-weighted cut explorers. The
 site has a sticky table of contents and a fullscreen presentation mode.
 The landing-page graph is fixed artwork, not computed algorithm output.
 
@@ -40,11 +41,14 @@ src/
     instance.ts       # Seeded random instances (asymmetric or symmetric)
     mst.ts            # Kruskal minimum spanning tree
     random.ts         # Deterministic PRNG (mulberry32)
+    thinness.ts       # Cut evaluation, exhaustive worst-cut search, thinness
   chapters/
     atsp/             # Chapter: problem definition, complexity, runtime chart
     relaxation/       # Chapter: Held-Karp LP with live in-browser solve
+    thinness/         # Chapter: cuts, thinness, unweighted and shadow explorers
     trees/            # Chapter: Christofides recipe on a draggable instance
   components/
+    graph/            # Reusable interactive cut explorer
     landing/          # Hero section and its fixed graph illustration
     layout/           # Site header and footer
     math/             # KaTeX rendering wrapper

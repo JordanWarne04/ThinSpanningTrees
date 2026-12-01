@@ -5,7 +5,7 @@ const ROUTE = [
   { number: '03', title: 'The wall', id: 'complexity' },
   { number: '04', title: 'The relaxation', id: 'relaxation' },
   { number: '05', title: 'The tree', id: 'trees' },
-  { number: '06', title: 'Thinness', id: null },
+  { number: '06', title: 'Thinness', id: 'thinness' },
   { number: '07', title: 'From trees to tours', id: null },
   { number: '08', title: 'The frontier', id: null },
 ] as const
