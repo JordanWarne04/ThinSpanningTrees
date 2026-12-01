@@ -10,7 +10,7 @@ const reducedMotion = usePreferredReducedMotion()
 </script>
 
 <template>
-  <section class="hero" aria-labelledby="hero-title">
+  <section id="hero" class="hero" aria-labelledby="hero-title">
     <motion.div
       :initial="reducedMotion === 'reduce' ? false : { opacity: 0, y: 16 }"
       :animate="{ opacity: 1, y: 0 }"

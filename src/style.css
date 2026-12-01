@@ -13,6 +13,8 @@
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -246,6 +248,43 @@
 
   .stat-value {
     @apply mt-1.5 font-serif text-xl text-foreground;
+  }
+
+  .toc-rail {
+    @apply w-52 shrink-0 pt-16 pb-10;
+  }
+
+  .toc-title {
+    @apply mb-3 text-[10px] font-medium tracking-[0.18em] text-muted-foreground;
+  }
+
+  .toc-link {
+    @apply flex items-baseline gap-2.5 rounded-md px-2 py-1.5 text-[13px] leading-snug text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground;
+  }
+
+  .toc-link-active {
+    @apply bg-secondary text-foreground;
+  }
+
+  .toc-link-active .toc-number {
+    @apply text-primary;
+  }
+
+  .toc-number {
+    @apply font-mono text-[10px] text-muted-foreground/70;
+  }
+
+  .presenting .hero {
+    @apply min-h-[88vh];
+  }
+
+  .presenting .chapter,
+  .presenting .project-note {
+    @apply min-h-[70vh] py-20 lg:py-28;
+  }
+
+  .presenting .chapter-prose {
+    @apply max-w-170 text-base leading-8;
   }
 }
 
