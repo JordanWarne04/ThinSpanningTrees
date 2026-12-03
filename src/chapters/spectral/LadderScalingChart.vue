@@ -8,6 +8,7 @@ const SCALING_POINTS = ladderScalingCurve([4, 6, 8, 12, 16, 20, 28, 36])
 <script setup lang="ts">
 import { usePreferredReducedMotion, useResizeObserver } from '@vueuse/core'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { init, type ECharts, type EChartsCoreOption } from '@/lib/echarts'
 
 const container = ref<HTMLDivElement | null>(null)
@@ -113,11 +114,15 @@ onBeforeUnmount(() => {
         lower bound grow like square root of n."
     />
     <figcaption class="mt-3 text-xs leading-relaxed text-muted-foreground">
-      Numerical evaluation from n = 8 (m = 4) to n = 72 (m = 36). The blue curve is the
-      proven combinatorial upper bound 1/(1 - 1/m) + 1/2 for the U-tree, which approaches
-      1.5 from above as m grows. The dashed curve is the exact Fourier value of R_eff(rung)
-      (which lower-bounds the spectral thinness of <em>every</em> spanning tree), and the
-      terracotta curve is the numerical spectral thinness of the U-tree.
+      Numerical evaluation from <MathExpression expr="n = 8" /> (<MathExpression expr="m = 4" />)
+      to <MathExpression expr="n = 72" /> (<MathExpression expr="m = 36" />). The blue
+      curve is the proven combinatorial upper bound
+      <MathExpression expr="\frac{1}{1 - 1/m} + \frac{1}{2}" /> for the U-tree, which
+      approaches <MathExpression expr="1.5" /> from above as <MathExpression expr="m" />
+      grows. The dashed curve is the exact Fourier value of
+      <MathExpression expr="R_{\mathrm{eff}}^z(e_{\mathrm{rung}})" /> (which lower-bounds
+      the spectral thinness of <em>every</em> spanning tree), and the terracotta curve is
+      the numerical spectral thinness of the U-tree.
     </figcaption>
   </figure>
 </template>

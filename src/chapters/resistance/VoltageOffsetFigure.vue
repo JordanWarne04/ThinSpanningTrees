@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { electricalFlow } from '@/algorithms/resistance'
 import type { WeightedEdge } from '@/algorithms/thinness'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 
@@ -69,7 +70,7 @@ function setGroundC(): void {
 
     <div class="mt-4 flex flex-wrap items-center gap-2">
       <Button variant="outline" size="sm" @click="setGroundC">
-        Ground C (φ_C = 0)
+        Ground C (<MathExpression expr="\phi_C = 0" />)
       </Button>
       <Button variant="outline" size="sm" @click="setZeroMean">
         Zero-mean (pseudoinverse)
@@ -161,7 +162,9 @@ function setGroundC(): void {
 
       <dl class="flex flex-col gap-3 text-xs">
         <div class="rounded-md border bg-secondary/40 px-3 py-2">
-          <dt class="text-[10px] tracking-[0.14em] text-muted-foreground">VOLTAGE DROP φ_A - φ_C</dt>
+          <dt class="text-[10px] tracking-[0.14em] text-muted-foreground">
+            VOLTAGE DROP <MathExpression expr="\phi_A - \phi_C" />
+          </dt>
           <dd class="mt-0.5 font-mono text-base text-primary">
             {{ (shiftedPotentials[0]! - shiftedPotentials[2]!).toFixed(3) }}
             <span class="text-[11px] text-muted-foreground">(unchanged)</span>
@@ -176,7 +179,9 @@ function setGroundC(): void {
           </dd>
         </div>
         <div class="rounded-md border bg-secondary/40 px-3 py-2">
-          <dt class="text-[10px] tracking-[0.14em] text-muted-foreground">MEAN POTENTIAL (φ_A + φ_B + φ_C) / 3</dt>
+          <dt class="text-[10px] tracking-[0.14em] text-muted-foreground">
+            MEAN POTENTIAL <MathExpression expr="(\phi_A + \phi_B + \phi_C)/3" />
+          </dt>
           <dd class="mt-0.5 font-mono text-sm text-foreground">
             {{ meanPotential.toFixed(2) }}
           </dd>

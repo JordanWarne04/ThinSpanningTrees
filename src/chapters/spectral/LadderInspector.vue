@@ -8,6 +8,7 @@ import {
   spectralThinness,
 } from '@/algorithms/spectral'
 import { thinness } from '@/algorithms/thinness'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 
@@ -324,15 +325,19 @@ function voltageColor(v: number): string {
         <!-- Global bounds -->
         <dl class="grid grid-cols-2 gap-2 text-xs">
           <div class="rounded-md border bg-secondary/40 px-3 py-2">
-            <dt class="text-[10px] tracking-[0.12em] text-muted-foreground">COMBINATORIAL α_comb</dt>
+            <dt class="text-[10px] tracking-[0.12em] text-muted-foreground">
+              COMBINATORIAL <MathExpression expr="\alpha_{\mathrm{comb}}" />
+            </dt>
             <dd class="mt-0.5 font-mono text-sm text-foreground">{{ combDisplay }}</dd>
           </div>
           <div class="rounded-md border bg-secondary/40 px-3 py-2">
-            <dt class="text-[10px] tracking-[0.12em] text-muted-foreground">SPECTRAL α_spec (NUM.)</dt>
+            <dt class="text-[10px] tracking-[0.12em] text-muted-foreground">
+              SPECTRAL <MathExpression expr="\alpha_{\mathrm{spec}}" /> (NUM.)
+            </dt>
             <dd class="mt-0.5 font-mono text-sm font-medium text-primary">
               {{ spectral.spectralThinness.toFixed(2) }}
               <span class="block text-[10px] font-normal text-muted-foreground">
-                rung R_eff = {{ exactFourierRung.toFixed(2) }}
+                rung <MathExpression expr="R_{\mathrm{eff}} =" /> {{ exactFourierRung.toFixed(2) }}
               </span>
             </dd>
           </div>
@@ -342,7 +347,8 @@ function voltageColor(v: number): string {
 
     <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
       Compare <strong>0/1 cut (outer vs inner)</strong> (which gives ratio 0.50 on the U-tree:
-      1 tree crossing divided by total rung conductance m * (2/m) = 2) against
+      1 tree crossing divided by total rung conductance
+      <MathExpression expr="m \cdot (2/m) = 2" />) against
       <strong>Find worst voltage</strong> (a smooth dipole peaking across the single tree rung
       and fading along both rails). Click any vertex to adjust its voltage manually and watch
       the live power ratio respond.

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 
 /**
@@ -152,8 +153,10 @@ const arcGeometry = computed(() => {
           </svg>
           <p class="text-xs leading-relaxed text-muted-foreground">
             <strong class="text-primary">Laminar family:</strong> every pair of sets is either
-            disjoint or nested (here S₁ ⊂ S₂, disjoint from S₃). A laminar family on n vertices
-            has at most 2n - 1 sets and forms a clean hierarchy.
+            disjoint or nested (here <MathExpression expr="S_1 \subset S_2" />, disjoint from
+            <MathExpression expr="S_3" />). A laminar family on <MathExpression expr="n" />
+            vertices has at most <MathExpression expr="2n - 1" /> sets and forms a clean
+            hierarchy.
           </p>
         </div>
       </div>
@@ -294,9 +297,9 @@ const arcGeometry = computed(() => {
 
       <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
         Simplified educational illustration: in a laminarly weighted instance, an arc's
-        cost is determined by the dual weights y_S of the nested boundaries it crosses
-        (in the full STV reduction, vertex potentials and complementary slackness relate
-        this directly to the Held-Karp LP dual).
+        cost is determined by the dual weights <MathExpression expr="y_S" /> of the nested
+        boundaries it crosses (in the full STV reduction, vertex potentials and
+        complementary slackness relate this directly to the Held-Karp LP dual).
       </p>
     </template>
   </div>

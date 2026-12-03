@@ -12,6 +12,7 @@ import {
   type TargetEdge,
 } from '@/algorithms/maxEntropy'
 import { symmetrizedShadow } from '@/algorithms/thinness'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { createSolver } from '@/lib/solver'
@@ -446,11 +447,11 @@ onBeforeUnmount(() => {
           </dd>
         </div>
         <div>
-          <dt class="stat-label">DUAL OBJECTIVE g(γ)</dt>
+          <dt class="stat-label">DUAL OBJECTIVE <MathExpression expr="g(\gamma)" /></dt>
           <dd class="stat-value">{{ currentStep.dualObjective.toFixed(4) }}</dd>
         </div>
         <div>
-          <dt class="stat-label">SHANNON ENTROPY H</dt>
+          <dt class="stat-label">SHANNON ENTROPY <MathExpression expr="H" /></dt>
           <dd class="stat-value">{{ currentStep.entropy.toFixed(4) }}</dd>
         </div>
       </dl>
@@ -464,10 +465,10 @@ onBeforeUnmount(() => {
             <thead>
               <tr class="border-b text-[10px] tracking-[0.14em] text-muted-foreground">
                 <th class="py-1.5 pr-4 font-medium">EDGE</th>
-                <th class="py-1.5 pr-4 font-medium">TARGET p_e</th>
-                <th class="py-1.5 pr-4 font-medium">CURRENT q_e</th>
+                <th class="py-1.5 pr-4 font-medium">TARGET <MathExpression expr="p_e" /></th>
+                <th class="py-1.5 pr-4 font-medium">CURRENT <MathExpression expr="q_e" /></th>
                 <th class="py-1.5 pr-4 font-medium">RESIDUAL</th>
-                <th class="py-1.5 font-medium">CONDUCTANCE λ_e</th>
+                <th class="py-1.5 font-medium">CONDUCTANCE <MathExpression expr="\lambda_e" /></th>
               </tr>
             </thead>
             <tbody>
@@ -498,10 +499,11 @@ onBeforeUnmount(() => {
         Both algorithms minimise the same convex dual objective from the chosen starting
         condition. Because the dual is convex with a unique zero-mean minimiser on the
         positive support, different starting seeds and update rules converge numerically
-        to the same conductances λ* and Shannon entropy H(μ*) (to within the stopping
-        tolerance of 10^-6). Fixed-step gradient descent is only guaranteed to decrease
-        monotonically for sufficiently small learning rates; try pushing η high to see
-        overshooting.
+        to the same conductances <MathExpression expr="\lambda^*" /> and Shannon entropy
+        <MathExpression expr="H(\mu^*)" /> (to within the stopping tolerance of
+        <MathExpression expr="10^{-6}" />). Fixed-step gradient descent is only
+        guaranteed to decrease monotonically for sufficiently small learning rates; try
+        pushing <MathExpression expr="\eta" /> high to see overshooting.
       </p>
     </template>
 

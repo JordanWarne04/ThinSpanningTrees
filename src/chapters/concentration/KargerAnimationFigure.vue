@@ -4,6 +4,7 @@ import { useIntervalFn, usePreferredReducedMotion } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { kargerContractionTrace } from '@/algorithms/concentration'
 import type { Edge } from '@/algorithms/mst'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 
 /**
@@ -205,9 +206,11 @@ const drawnEdges = computed(() => {
     <p class="mt-3 text-xs leading-relaxed text-muted-foreground">
       At each step, pick a surviving edge uniformly at random and merge its endpoints.
       A small cut has few edges, so it is rarely hit during contraction and survives to
-      the final two supernodes with probability at least 1 / C(n, 2) ≥ 2 / n². Since
-      different cuts are mutually exclusive outcomes, there can be at most C(n, 2)
-      minimum cuts (and at most n^(2k) cuts of size at most k times the minimum).
+      the final two supernodes with probability at least
+      <MathExpression expr="1 / \binom{n}{2} \ge 2 / n^2" />. Since different cuts are
+      mutually exclusive outcomes, there can be at most <MathExpression expr="\binom{n}{2}" />
+      minimum cuts (and at most <MathExpression expr="n^{2k}" /> cuts of size at most
+      <MathExpression expr="k" /> times the minimum).
     </p>
   </div>
 </template>

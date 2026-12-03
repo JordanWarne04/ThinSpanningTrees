@@ -11,6 +11,7 @@ import {
 } from '@/algorithms/spectral'
 import { symmetrizedShadow, type WeightedEdge } from '@/algorithms/thinness'
 import { RING_EDGES } from '@/chapters/thinness/ringGraph'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { init, type ECharts, type EChartsCoreOption } from '@/lib/echarts'
 import { createSolver } from '@/lib/solver'
@@ -280,11 +281,11 @@ onBeforeUnmount(() => {
         <thead>
           <tr class="border-b text-[10px] tracking-[0.14em] text-muted-foreground">
             <th class="py-2 pr-4 font-medium">METHOD</th>
-            <th class="py-2 pr-4 font-medium">MEAN α_comb</th>
-            <th class="py-2 pr-4 font-medium">MIN α_comb</th>
-            <th class="py-2 pr-4 font-medium">MEAN α_spec</th>
-            <th class="py-2 pr-4 font-medium">MIN α_spec</th>
-            <th class="py-2 font-medium">GAP (MEAN SPEC / COMB)</th>
+            <th class="py-2 pr-4 font-medium">MEAN <MathExpression expr="\alpha_{\mathrm{comb}}" /></th>
+            <th class="py-2 pr-4 font-medium">MIN <MathExpression expr="\alpha_{\mathrm{comb}}" /></th>
+            <th class="py-2 pr-4 font-medium">MEAN <MathExpression expr="\alpha_{\mathrm{spec}}" /></th>
+            <th class="py-2 pr-4 font-medium">MIN <MathExpression expr="\alpha_{\mathrm{spec}}" /></th>
+            <th class="py-2 font-medium">GAP (SPEC / COMB)</th>
           </tr>
         </thead>
         <tbody>
@@ -318,8 +319,10 @@ onBeforeUnmount(() => {
       Experimental verification on four 8-vertex graph families (exact combinatorial thinness
       over all 127 cuts; numerical generalised eigenvalue for spectral thinness;
       {{ sampleSize }} independent draws per randomised method, seed {{ seed }}). Across
-      every method and tested graph family, α_spec ≥ α_comb, illustrating the gap between
-      testing all real-valued voltage landscapes and testing only binary 0/1 cuts.
+      every method and tested graph family,
+      <MathExpression expr="\alpha_{\mathrm{spec}} \ge \alpha_{\mathrm{comb}}" />,
+      illustrating the gap between testing all real-valued voltage landscapes and testing
+      only binary 0/1 cuts.
     </p>
   </div>
 </template>

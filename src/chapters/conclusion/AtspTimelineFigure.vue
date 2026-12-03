@@ -138,7 +138,7 @@ const active = computed(() =>
     <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
       Click any year to trace how ATSP approximation moved from cycle covers (1982) through
       maximum-entropy thin spanning trees (2010) to laminar dual decompositions (2018) and
-      the current 22 + ε constant-factor algorithm (2020).
+      the <MathExpression expr="22 + \varepsilon" /> constant-factor algorithm (2020).
     </p>
   </div>
 </template>

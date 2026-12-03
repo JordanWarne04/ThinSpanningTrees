@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import { fitMaxEntropyMarginals, type TargetEdge } from '@/algorithms/maxEntropy'
 import { effectiveResistances } from '@/algorithms/resistance'
 import type { WeightedEdge } from '@/algorithms/thinness'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 
@@ -62,9 +63,9 @@ function resetWeights(): void {
     </div>
 
     <div class="mt-3 flex flex-wrap items-center gap-3 rounded-md border bg-secondary/40 px-3 py-2 text-xs text-muted-foreground">
-      <span><strong class="text-foreground">Chapter 08 (forward):</strong> λ → q(λ) = λ R_eff</span>
+      <span><strong class="text-foreground">Chapter 08 (forward):</strong> <MathExpression expr="\lambda \mapsto q(\lambda) = \lambda R_{\mathrm{eff}}" /></span>
       <span class="hidden sm:inline">|</span>
-      <span><strong class="text-primary">Chapter 09 (inverse):</strong> target p → find λ* so q(λ*) = p</span>
+      <span><strong class="text-primary">Chapter 09 (inverse):</strong> target <MathExpression expr="p \mapsto" /> find <MathExpression expr="\lambda^*" /> with <MathExpression expr="q(\lambda^*) = p" /></span>
     </div>
 
     <div class="mt-4 flex flex-wrap items-center gap-2">
@@ -74,10 +75,10 @@ function resetWeights(): void {
       </Button>
       <Button variant="outline" size="sm" @click="resetWeights">
         <RotateCcw class="size-3.5" aria-hidden="true" />
-        Reset (λ = 1)
+        Reset (<MathExpression expr="\lambda = 1" />)
       </Button>
       <span class="font-mono text-xs" :class="maxError < 0.01 ? 'text-foreground' : 'text-primary'">
-        max |q - p| = {{ maxError.toFixed(3) }}
+        <MathExpression expr="\max |q - p| =" /> {{ maxError.toFixed(3) }}
       </span>
     </div>
 

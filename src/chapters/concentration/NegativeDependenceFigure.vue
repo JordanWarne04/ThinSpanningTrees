@@ -20,6 +20,7 @@ const cutCheck = evaluateCutConcentration(4, DIAMOND_EDGES, DIAMOND_EDGES, [true
 import { RotateCcw, Zap } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { conditionalMarginals } from '@/algorithms/concentration'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 
@@ -90,11 +91,11 @@ function labelPos(u: number, v: number, idx: number): { x: number, y: number } {
       <!-- Left: click any edge f and slide its resistance r_f down to 0 -->
       <div class="flex flex-col gap-3">
         <p class="text-xs leading-relaxed text-muted-foreground">
-          Click any edge <strong class="text-foreground">f</strong> and lower its resistance
-          <span class="font-mono text-primary">r_f</span> toward
+          Click any edge <strong class="text-foreground"><MathExpression expr="f" /></strong> and lower its resistance
+          <span class="text-primary"><MathExpression expr="r_f" /></span> toward
           <strong class="text-foreground">0</strong> (short-circuiting
           {{ edgeName(DIAMOND_EDGES[forcedIndex]!.u, DIAMOND_EDGES[forcedIndex]!.v) }}
-          = conditioning on <span class="font-mono">f ∈ T</span>). Watch every other edge's
+          = conditioning on <MathExpression expr="f \in T" />). Watch every other edge's
           inclusion probability drop monotonically:
         </p>
 
@@ -103,17 +104,17 @@ function labelPos(u: number, v: number, idx: number): { x: number, y: number } {
             <span class="font-medium text-foreground">
               Edge {{ edgeName(DIAMOND_EDGES[forcedIndex]!.u, DIAMOND_EDGES[forcedIndex]!.v) }}
               <span class="ml-1 font-mono text-primary">
-                r_f = {{ rf === 0 ? '0.00 (contracted)' : rf.toFixed(2) }}
+                <MathExpression expr="r_f =" /> {{ rf === 0 ? '0.00 (contracted)' : rf.toFixed(2) }}
               </span>
             </span>
             <div class="flex items-center gap-1.5">
               <Button variant="outline" size="sm" class="h-7 px-2 text-[11px]" @click="resistanceSlider = [0]">
                 <Zap class="size-3" aria-hidden="true" />
-                r_f = 0
+                <MathExpression expr="r_f = 0" />
               </Button>
               <Button variant="outline" size="sm" class="h-7 px-2 text-[11px]" @click="resistanceSlider = [1]">
                 <RotateCcw class="size-3" aria-hidden="true" />
-                r_f = 1
+                <MathExpression expr="r_f = 1" />
               </Button>
             </div>
           </div>
@@ -235,8 +236,9 @@ function labelPos(u: number, v: number, idx: number): { x: number, y: number } {
     </div>
 
     <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-      Left: exact probabilities from the Laplacian as r_f varies from 2.00 down to 0.00
-      (contraction G / f). Shifts in parentheses are relative to the unit diamond (r_f = 1).
+      Left: exact probabilities from the Laplacian as <MathExpression expr="r_f" /> varies
+      from 2.00 down to 0.00 (contraction <MathExpression expr="G / f" />). Shifts in
+      parentheses are relative to the unit diamond (<MathExpression expr="r_f = 1" />).
       Right: empirical crossings across 2000 Wilson draws (seed 11, terracotta) compared
       with the exact distribution of independent Bernoulli trials with the same edge
       probabilities (grey).

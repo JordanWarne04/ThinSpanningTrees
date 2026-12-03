@@ -4,10 +4,12 @@ import { motion } from 'motion-v'
 import { computed, ref } from 'vue'
 import type { WeightedEdge } from '@/algorithms/thinness'
 import MathExpression from '@/components/math/MathExpression.vue'
+import EdgeMatrixBuilderFigure from './EdgeMatrixBuilderFigure.vue'
 import OhmKirchhoffFigure from './OhmKirchhoffFigure.vue'
 import ParallelResistorsFigure from './ParallelResistorsFigure.vue'
 import { RESISTANCE_PRESETS } from './presetGraphs'
 import ResistanceExplorer from './ResistanceExplorer.vue'
+import SelectionVectorFigure from './SelectionVectorFigure.vue'
 import VoltageOffsetFigure from './VoltageOffsetFigure.vue'
 import WilsonDemo from './WilsonDemo.vue'
 
@@ -132,8 +134,20 @@ function resetWeights(): void {
         Inject <MathExpression expr="+1" /> unit of current at
         <MathExpression expr="A" /> and extract <MathExpression expr="-1" /> unit at
         <MathExpression expr="C" /> (with <MathExpression expr="0" /> external current
-        at <MathExpression expr="B" />). Applying Ohm's law to the current conservation
-        equation at each vertex gives three linear equations:
+        at <MathExpression expr="B" />).
+      </p>
+      <p>
+        To organise all three vertices cleanly at once, we collect the unknown vertex
+        voltages into a column vector
+        <MathExpression expr="\phi = (\phi_A, \phi_B, \phi_C)^\top" /> and the
+        prescribed external currents into a column vector
+        <MathExpression expr="b = (1, 0, -1)^\top" />. There is nothing mysterious
+        about these vectors: they are simply ordered lists of numbers, one coordinate
+        per vertex.
+      </p>
+      <p>
+        Applying Ohm's law to Kirchhoff's current conservation equation at each of the
+        three vertices gives three linear equations:
       </p>
       <MathExpression
         block
@@ -147,7 +161,7 @@ function resetWeights(): void {
         \end{aligned}"
       />
       <p>
-        Collect these three equations into a single matrix system
+        We can stack these three equations into a single matrix equation
         <MathExpression expr="L\phi = b" />:
       </p>
       <MathExpression
@@ -155,27 +169,98 @@ function resetWeights(): void {
         expr="\begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix} \begin{pmatrix} \phi_A \\ \phi_B \\ \phi_C \end{pmatrix} \;=\; \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}."
       />
       <p>
-        The coefficient matrix that just fell out of flow conservation is the
-        <strong>graph Laplacian</strong> <MathExpression expr="L" />. Its diagonal
-        entries count the total conductance incident to each vertex, and its
-        off-diagonal entries are the negative conductances between neighbours. On a
-        general graph with conductances <MathExpression expr="\lambda_e > 0" />, we can
-        write the weighted Laplacian compactly as a sum of rank-one outer products, one
-        per edge:
+        Every row and column of this coefficient matrix <MathExpression expr="L" />
+        (called the <strong>graph Laplacian</strong>) has a direct meaning: row
+        <MathExpression expr="u" /> is the current-conservation equation at vertex
+        <MathExpression expr="u" />, and column <MathExpression expr="v" /> records
+        how vertex <MathExpression expr="v" />'s potential enters every conservation
+        equation. Notice also why <MathExpression expr="L" /> is
+        <strong>symmetric</strong>: each undirected edge
+        <MathExpression expr="\{u, v\}" /> has the same conductance
+        <MathExpression expr="\lambda_{uv} = \lambda_{vu}" /> in both directions, so
+        vertex <MathExpression expr="v" />'s influence on row
+        <MathExpression expr="u" /> equals vertex <MathExpression expr="u" />'s
+        influence on row <MathExpression expr="v" /> (both equal
+        <MathExpression expr="-\lambda_{uv}" />).
+      </p>
+
+      <p>
+        To write <MathExpression expr="L" /> in a form that works on <em>any</em>
+        graph (and will later let us measure electrical power in chapter 11), we need a
+        way to pick out individual vertex voltages from the vector
+        <MathExpression expr="\phi" />. Define three <strong>selection vectors</strong>
+        (also called <em>standard basis vectors</em>), written with the Greek letter
+        <em>chi</em> (<MathExpression expr="\chi" />):
       </p>
       <MathExpression
         block
-        expr="L_\lambda \;=\; \sum_{e=\{u,v\}} \lambda_e (\chi_u - \chi_v)(\chi_u - \chi_v)^\top,"
+        expr="\chi_A = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \qquad \chi_B = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \qquad \chi_C = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}."
       />
       <p>
-        where <MathExpression expr="\chi_u" /> is the standard basis vector with a
-        <MathExpression expr="1" /> in entry <MathExpression expr="u" /> and
-        <MathExpression expr="0" /> elsewhere. Multiplying out each term places
-        <MathExpression expr="+\lambda_e" /> on the diagonals
-        <MathExpression expr="(u,u)" /> and <MathExpression expr="(v,v)" /> and
-        <MathExpression expr="-\lambda_e" /> at <MathExpression expr="(u,v)" /> and
-        <MathExpression expr="(v,u)" />, reproducing the exact coefficient matrix above.
+        Taking the dot product of <MathExpression expr="\chi_A" /> with
+        <MathExpression expr="\phi" /> simply selects the coordinate at
+        <MathExpression expr="A" />:
+        <MathExpression expr="\chi_A^\top \phi = 1 \cdot \phi_A + 0 \cdot \phi_B + 0 \cdot \phi_C = \phi_A" />.
+        Subtracting two selection vectors gives the <strong>difference vector</strong>
+        <MathExpression expr="\chi_A - \chi_B = (1, -1, 0)^\top" />, whose dot product
+        with <MathExpression expr="\phi" /> extracts the exact voltage difference that
+        Ohm's law needs:
       </p>
+      <MathExpression
+        block
+        expr="(\chi_A - \chi_B)^\top \phi \;=\; 1 \cdot \phi_A + (-1) \cdot \phi_B + 0 \cdot \phi_C \;=\; \phi_A - \phi_B."
+      />
+      <SelectionVectorFigure />
+
+      <p>
+        Now trace what a single edge <MathExpression expr="AB" /> (with conductance
+        <MathExpression expr="\lambda_{AB}" />) contributes to the net outgoing current
+        vector <MathExpression expr="L\phi" /> across all three vertices. Edge
+        <MathExpression expr="AB" /> sends current
+        <MathExpression expr="+I_{AB}" /> out of <MathExpression expr="A" />,
+        <MathExpression expr="-I_{AB}" /> out of <MathExpression expr="B" /> (the same
+        flow arrives at <MathExpression expr="B" />), and
+        <MathExpression expr="0" /> at <MathExpression expr="C" />:
+      </p>
+      <MathExpression
+        block
+        expr="\text{current vector of edge } AB \;=\; \begin{pmatrix} +I_{AB} \\ -I_{AB} \\ 0 \end{pmatrix} \;=\; I_{AB} \, (\chi_A - \chi_B)."
+      />
+      <p>
+        Substitute Ohm's law
+        <MathExpression expr="I_{AB} = \lambda_{AB}(\phi_A - \phi_B) = \lambda_{AB}(\chi_A - \chi_B)^\top \phi" />
+        into that expression:
+      </p>
+      <MathExpression
+        block
+        expr="\text{current vector of edge } AB \;=\; \lambda_{AB}\, (\chi_A - \chi_B)\Big((\chi_A - \chi_B)^\top \phi\Big) \;=\; \underbrace{\lambda_{AB}\, (\chi_A - \chi_B)(\chi_A - \chi_B)^\top}_{L_{AB}} \phi."
+      />
+      <p>
+        That rank-one <strong>outer product</strong>
+        <MathExpression expr="L_{AB} = \lambda_{AB}(\chi_A - \chi_B)(\chi_A - \chi_B)^\top" />
+        does two clear jobs in sequence: the row vector
+        <MathExpression expr="(\chi_A - \chi_B)^\top" /> extracts the voltage
+        difference <MathExpression expr="\phi_A - \phi_B" />, and the column vector
+        <MathExpression expr="(\chi_A - \chi_B)" /> distributes the resulting current
+        back to endpoints <MathExpression expr="A" /> and <MathExpression expr="B" />
+        with opposite signs. Multiplying out all three unit-conductance edge matrices
+        and adding them recovers our triangle's Laplacian exactly:
+      </p>
+      <MathExpression
+        block
+        expr="\underbrace{\begin{pmatrix} 1 & -1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}}_{L_{AB}} \;+\; \underbrace{\begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & -1 & 1 \end{pmatrix}}_{L_{BC}} \;+\; \underbrace{\begin{pmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix}}_{L_{AC}} \;=\; \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix} \;=\; L."
+      />
+      <EdgeMatrixBuilderFigure />
+
+      <p>
+        Because total net current at every vertex is just the sum of the currents from
+        all edges, the exact same assembly works on <em>any</em> weighted graph with
+        conductances <MathExpression expr="\lambda_e > 0" />:
+      </p>
+      <MathExpression
+        block
+        expr="L_\lambda \;=\; \sum_{e=\{u,v\}} \lambda_e (\chi_u - \chi_v)(\chi_u - \chi_v)^\top."
+      />
 
       <p>
         There is one catch: if you try to invert <MathExpression expr="L_\lambda" />,

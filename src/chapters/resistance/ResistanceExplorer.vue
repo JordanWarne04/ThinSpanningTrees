@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import type { Point } from '@/algorithms/instance'
 import { effectiveResistances, electricalFlow } from '@/algorithms/resistance'
 import type { WeightedEdge } from '@/algorithms/thinness'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { RESISTANCE_PRESETS } from './presetGraphs'
@@ -366,11 +367,14 @@ function trimmedSegment(from: number, to: number) {
         <dd class="stat-value">{{ selected.resistance.toFixed(3) }}</dd>
       </div>
       <div>
-        <dt class="stat-label">{{ mode === 'current' ? 'DIRECT CURRENT I_e' : 'PROBABILITY λ R_eff' }}</dt>
+        <dt class="stat-label">
+          <template v-if="mode === 'current'">DIRECT CURRENT <MathExpression expr="I_e" /></template>
+          <template v-else>PROBABILITY <MathExpression expr="\lambda R_{\mathrm{eff}}" /></template>
+        </dt>
         <dd class="stat-value text-primary">{{ selected.probability.toFixed(3) }}</dd>
       </div>
       <div>
-        <dt class="stat-label">FOSTER SUM (n - 1 = {{ points.length - 1 }})</dt>
+        <dt class="stat-label">FOSTER SUM (<MathExpression :expr="`n - 1 = ${points.length - 1}`" />)</dt>
         <dd class="stat-value">
           {{ probabilitySum.toFixed(2) }}
           <span class="block font-mono text-[10px] font-normal text-muted-foreground">
@@ -384,8 +388,9 @@ function trimmedSegment(from: number, to: number) {
       In <strong>Current flow</strong> mode, vertex potentials (shown beneath each node, shifted so
       {{ cityLabel(selected.v) }} sits at 0.00) and edge currents are computed numerically from the
       Laplacian pseudoinverse (max KCL residual {{ flow.maxKclResidual.toExponential(1) }}). Notice
-      that the direct current through the selected edge, λ({{ cityLabel(selected.u) }},{{ cityLabel(selected.v) }})
-      times the voltage drop, is numerically identical to its Kirchhoff spanning-tree probability.
+      that the direct current through the selected edge,
+      <MathExpression :expr="`\\lambda_{${cityLabel(selected.u)}${cityLabel(selected.v)}} R_{\\mathrm{eff}}`" />,
+      is numerically identical to its Kirchhoff spanning-tree probability.
     </p>
   </div>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { chernoffUpperBound } from '@/algorithms/concentration'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Slider } from '@/components/ui/slider'
 
 /**
@@ -61,8 +62,11 @@ function formatProb(p: number): string {
       <div class="flex flex-col gap-4">
         <div>
           <div class="flex items-baseline justify-between text-xs">
-            <span class="text-foreground">Expected crossings <strong class="font-mono text-primary">μ_S = {{ mu.toFixed(1) }}</strong></span>
-            <span class="font-mono text-[11px] text-muted-foreground">threshold ≥ {{ (alpha * mu).toFixed(1) }}</span>
+            <span class="text-foreground">
+              Expected crossings
+              <strong class="font-mono text-primary"><MathExpression expr="\mu_S =" /> {{ mu.toFixed(1) }}</strong>
+            </span>
+            <span class="font-mono text-[11px] text-muted-foreground">threshold <MathExpression expr="\ge" /> {{ (alpha * mu).toFixed(1) }}</span>
           </div>
           <Slider
             v-model="meanSlider"
@@ -76,7 +80,10 @@ function formatProb(p: number): string {
 
         <div>
           <div class="flex items-baseline justify-between text-xs">
-            <span class="text-foreground">Overload factor <strong class="font-mono text-primary">α = {{ alpha.toFixed(1) }}</strong></span>
+            <span class="text-foreground">
+              Overload factor
+              <strong class="font-mono text-primary"><MathExpression expr="\alpha =" /> {{ alpha.toFixed(1) }}</strong>
+            </span>
             <span class="font-mono text-[11px] text-muted-foreground">ratio multiple</span>
           </div>
           <Slider
@@ -95,7 +102,9 @@ function formatProb(p: number): string {
             <span class="font-mono text-sm font-medium text-primary">{{ formatProb(bound.exact) }}</span>
           </div>
           <div>
-            <span class="block text-[10px] tracking-[0.14em] text-muted-foreground">SIMPLIFIED (e/α)^(αμ)</span>
+            <span class="block text-[10px] tracking-[0.14em] text-muted-foreground">
+              SIMPLIFIED <MathExpression expr="(e/\alpha)^{\alpha\mu}" />
+            </span>
             <span class="font-mono text-sm font-medium text-foreground">{{ formatProb(bound.simplified) }}</span>
           </div>
         </div>
@@ -130,10 +139,12 @@ function formatProb(p: number): string {
     </div>
 
     <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-      Watch the downward bend on the log scale as α grows: the bound decays
-      <strong>exponentially</strong> in the expected crossings μ_S and
-      <strong>super-exponentially</strong> asymptotically in the overload factor α.
-      Large cuts (large μ_S) therefore fail with astronomically smaller probability than small cuts.
+      Watch the downward bend on the log scale as <MathExpression expr="\alpha" /> grows:
+      the bound decays <strong>exponentially</strong> in the expected crossings
+      <MathExpression expr="\mu_S" /> and <strong>super-exponentially</strong>
+      asymptotically in the overload factor <MathExpression expr="\alpha" />. Large cuts
+      (large <MathExpression expr="\mu_S" />) therefore fail with astronomically smaller
+      probability than small cuts.
     </p>
   </div>
 </template>

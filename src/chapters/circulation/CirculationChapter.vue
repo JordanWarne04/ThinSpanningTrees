@@ -83,7 +83,9 @@ const sectionMotion = computed(() => ({
       </p>
 
       <div class="definition-card">
-        <p class="definition-title">Hoffman's circulation theorem and the (2α + β) bound</p>
+        <p class="definition-title">
+          Hoffman's circulation theorem and the <MathExpression expr="(2\alpha + \beta)" /> bound
+        </p>
         <p>
           In a directed graph with arc lower bounds <MathExpression expr="\ell(a)" />
           and upper bounds <MathExpression expr="u(a)" />, a circulation

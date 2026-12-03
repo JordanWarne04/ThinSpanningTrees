@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Button } from '@/components/ui/button'
 
 /**
@@ -156,9 +157,10 @@ const LOCAL_SUBTOURS: [number, number, number][] = [
 
     <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
       <template v-if="view === 'backbone'">
-        <strong>Backbone subtour B (terracotta):</strong> a degree-balanced subtour
-        crossing every non-singleton laminar set (S₁, S₂, and S₃), while leaving
-        individual vertices D and F (dashed) unvisited.
+        <strong>Backbone subtour <MathExpression expr="B" /> (terracotta):</strong> a
+        degree-balanced subtour crossing every non-singleton laminar set
+        (<MathExpression expr="S_1, S_2, S_3" />), while leaving individual vertices
+        <MathExpression expr="D" /> and <MathExpression expr="F" /> (dashed) unvisited.
       </template>
       <template v-else>
         <strong>Local subtours and merging (dashed):</strong> a Subtour Partition Cover

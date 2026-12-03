@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { fourierRungResistance } from '@/algorithms/spectral'
+import MathExpression from '@/components/math/MathExpression.vue'
 import { Slider } from '@/components/ui/slider'
 
 /**
@@ -117,10 +118,14 @@ const rungPath = computed(() => buildCurve(s => parallelRungResistance(s, m.valu
             </dd>
           </div>
           <div>
-            <dt class="text-[10px] tracking-[0.14em] text-muted-foreground">EXACT FOURIER R_eff</dt>
+            <dt class="text-[10px] tracking-[0.14em] text-muted-foreground">
+              EXACT FOURIER <MathExpression expr="R_{\mathrm{eff}}" />
+            </dt>
             <dd class="mt-0.5 font-mono text-sm font-medium text-foreground">
               {{ exactRungReff.toFixed(3) }}
-              <span class="text-[10px] font-normal text-muted-foreground">(0.5 √m = {{ (0.5 * Math.sqrt(m)).toFixed(2) }})</span>
+              <span class="text-[10px] font-normal text-muted-foreground">
+                (<MathExpression expr="\tfrac{1}{2}\sqrt{m} =" /> {{ (0.5 * Math.sqrt(m)).toFixed(2) }})
+              </span>
             </dd>
           </div>
         </dl>
@@ -158,11 +163,13 @@ const rungPath = computed(() => buildCurve(s => parallelRungResistance(s, m.valu
     </div>
 
     <p class="mt-3 text-xs leading-relaxed text-muted-foreground">
-      <strong>Intuition only (heuristic model):</strong> if current spreads distance L along the
-      rails (dark dashed, rising linearly with L) to share 2L + 1 parallel rungs (slate dashed,
-      falling like m / L), the sum (terracotta) bottoms out near L* ≈ √m / 2 with total
-      resistance Θ(√m). The rigorous proof below uses the exact Fourier eigenvalues of the
-      circular ladder.
+      <strong>Intuition only (heuristic model):</strong> if current spreads distance
+      <MathExpression expr="L" /> along the rails (dark dashed, rising linearly with
+      <MathExpression expr="L" />) to share <MathExpression expr="2L + 1" /> parallel
+      rungs (slate dashed, falling like <MathExpression expr="m / L" />), the sum
+      (terracotta) bottoms out near <MathExpression expr="L^* \approx \sqrt{m}/2" />
+      with total resistance <MathExpression expr="\Theta(\sqrt{m})" />. The rigorous
+      proof below uses the exact Fourier eigenvalues of the circular ladder.
     </p>
   </div>
 </template>

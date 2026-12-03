@@ -185,7 +185,7 @@ const sectionMotion = computed(() => ({
 
       <details class="rounded-lg border bg-secondary/40 px-5 py-4 text-sm">
         <summary class="cursor-pointer font-medium text-foreground">
-          Expand the Lagrangian derivation (how edge preferences produce λ-random trees)
+          Expand the Lagrangian derivation (how edge preferences produce <MathExpression expr="\lambda" />-random trees)
         </summary>
         <div class="mt-4 flex flex-col gap-3 text-muted-foreground">
           <p>
@@ -248,7 +248,7 @@ const sectionMotion = computed(() => ({
 
       <details class="rounded-lg border bg-secondary/40 px-5 py-4 text-sm">
         <summary class="cursor-pointer font-medium text-foreground">
-          Expand why g(γ) is convex (the Hessian is a covariance matrix)
+          Expand why <MathExpression expr="g(\gamma)" /> is convex (the Hessian is a covariance matrix)
         </summary>
         <div class="mt-4 flex flex-col gap-3 text-muted-foreground">
           <p>
