@@ -115,6 +115,18 @@ are no remote fonts, CDN assets, or runtime service dependencies.
 
 ## Static deployment
 
+### Dokploy
+
+The repository includes a multi-stage `Dockerfile`, `.dockerignore`, and `nginx.conf`
+ready for Dokploy:
+
+1. Create a new **Application** in Dokploy pointing to this Git repository.
+2. Set **Build Type** to `Dockerfile` (path: `./Dockerfile`).
+3. Set the container **Port** to `80` (optional healthcheck path: `/health`).
+4. Attach your domain and deploy.
+
+### Other static hosts
+
 Run `npm run build` and publish **`dist/`** to any static host (including GitHub
 Pages). Vite's relative `base: './'` supports both a domain root and a repository
 subdirectory such as `/ThinSpanningTrees/`; no SPA fallback rules are required.
