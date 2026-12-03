@@ -3,14 +3,14 @@
 A client-side educational website about thin spanning trees and their application
 to the Asymmetric Travelling Salesman Problem (ATSP).
 
-Currently: a responsive landing page plus the first six article chapters,
+Currently: a responsive landing page plus the first seven article chapters,
 covering the ATSP definition and complexity (with an interactive runtime
 visualisation), the Held-Karp LP relaxation solved live in the browser by
 GLPK/WebAssembly, Christofides' algorithm on a draggable instance, thin
 spanning trees with unweighted and LP-weighted cut explorers, the full
-thin-tree rounding pipeline via directed circulation, and effective resistance
-with Wilson's spanning-tree sampler. The site has a sticky table of contents
-and a fullscreen presentation mode.
+thin-tree rounding pipeline via directed circulation, effective resistance
+with Wilson's spanning-tree sampler, and maximum-entropy marginal fitting.
+The site has a sticky table of contents and a fullscreen presentation mode.
 The landing-page graph is fixed artwork, not computed algorithm output.
 
 ## Development
@@ -42,6 +42,7 @@ src/
     exactTour.ts      # Optimal tour by branch and bound (small n)
     heldKarpLp.ts     # Held-Karp LP builder for glpk.js (explicit cuts)
     instance.ts       # Seeded random instances (asymmetric or symmetric)
+    maxEntropy.ts     # Maximum-entropy spanning-tree marginal fitting
     mst.ts            # Kruskal minimum spanning tree
     random.ts         # Deterministic PRNG (mulberry32)
     resistance.ts     # Weighted Laplacian, effective resistance, Wilson's sampler
@@ -49,6 +50,7 @@ src/
   chapters/
     atsp/             # Chapter: problem definition, complexity, runtime chart
     circulation/      # Chapter: thin-tree rounding, Hoffman's theorem, tree comparison
+    maxEntropy/       # Chapter: maximum-entropy marginal fitting on ATSP shadow
     relaxation/       # Chapter: Held-Karp LP with live in-browser solve
     resistance/       # Chapter: effective resistance and Wilson sampling
     thinness/         # Chapter: cuts, thinness, unweighted and shadow explorers

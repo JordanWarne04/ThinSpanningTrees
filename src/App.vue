@@ -4,6 +4,7 @@ import { onKeyStroke, useEventListener, usePreferredReducedMotion } from '@vueus
 import { computed, ref } from 'vue'
 import AtspChapter from '@/chapters/atsp/AtspChapter.vue'
 import CirculationChapter from '@/chapters/circulation/CirculationChapter.vue'
+import MaxEntropyChapter from '@/chapters/maxEntropy/MaxEntropyChapter.vue'
 import RelaxationChapter from '@/chapters/relaxation/RelaxationChapter.vue'
 import ResistanceChapter from '@/chapters/resistance/ResistanceChapter.vue'
 import ThinnessChapter from '@/chapters/thinness/ThinnessChapter.vue'
@@ -76,6 +77,7 @@ onKeyStroke(['ArrowRight', 'ArrowLeft'], (event) => {
         <ThinnessChapter />
         <CirculationChapter />
         <ResistanceChapter />
+        <MaxEntropyChapter />
       </main>
       <aside v-if="!presenting" class="toc-rail hidden xl:block">
         <div class="sticky top-10">
