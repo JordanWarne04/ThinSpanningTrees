@@ -5,6 +5,7 @@ import { computed, ref } from 'vue'
 import AtspChapter from '@/chapters/atsp/AtspChapter.vue'
 import CirculationChapter from '@/chapters/circulation/CirculationChapter.vue'
 import RelaxationChapter from '@/chapters/relaxation/RelaxationChapter.vue'
+import ResistanceChapter from '@/chapters/resistance/ResistanceChapter.vue'
 import ThinnessChapter from '@/chapters/thinness/ThinnessChapter.vue'
 import TreesChapter from '@/chapters/trees/TreesChapter.vue'
 import LandingPage from '@/components/landing/LandingPage.vue'
@@ -74,6 +75,7 @@ onKeyStroke(['ArrowRight', 'ArrowLeft'], (event) => {
         <TreesChapter />
         <ThinnessChapter />
         <CirculationChapter />
+        <ResistanceChapter />
       </main>
       <aside v-if="!presenting" class="toc-rail hidden xl:block">
         <div class="sticky top-10">

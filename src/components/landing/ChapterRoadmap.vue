@@ -7,7 +7,7 @@ const ROUTE = [
   { number: '05', title: 'The tree', id: 'trees' },
   { number: '06', title: 'Thinness', id: 'thinness' },
   { number: '07', title: 'Making ends meet', id: 'circulation' },
-  { number: '08', title: 'What electricity knows', id: null },
+  { number: '08', title: 'What electricity knows', id: 'resistance' },
   { number: '09', title: 'Leaving it to chance', id: null },
   { number: '10', title: 'A little luck, everywhere', id: null },
   { number: '11', title: 'Where electricity falls short', id: null },

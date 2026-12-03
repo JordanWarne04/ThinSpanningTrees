@@ -15,4 +15,5 @@ export const SECTIONS: ArticleSection[] = [
   { id: 'trees', number: '05', title: 'The tree beneath the tour' },
   { id: 'thinness', number: '06', title: 'The art of being thin' },
   { id: 'circulation', number: '07', title: 'Making ends meet' },
+  { id: 'resistance', number: '08', title: 'What electricity knows' },
 ]

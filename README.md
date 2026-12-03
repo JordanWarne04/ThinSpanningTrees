@@ -3,13 +3,14 @@
 A client-side educational website about thin spanning trees and their application
 to the Asymmetric Travelling Salesman Problem (ATSP).
 
-Currently: a responsive landing page plus the first five article chapters,
+Currently: a responsive landing page plus the first six article chapters,
 covering the ATSP definition and complexity (with an interactive runtime
 visualisation), the Held-Karp LP relaxation solved live in the browser by
 GLPK/WebAssembly, Christofides' algorithm on a draggable instance, thin
-spanning trees with unweighted and LP-weighted cut explorers, and the full
-thin-tree rounding pipeline via directed circulation. The site has a sticky
-table of contents and a fullscreen presentation mode.
+spanning trees with unweighted and LP-weighted cut explorers, the full
+thin-tree rounding pipeline via directed circulation, and effective resistance
+with Wilson's spanning-tree sampler. The site has a sticky table of contents
+and a fullscreen presentation mode.
 The landing-page graph is fixed artwork, not computed algorithm output.
 
 ## Development
@@ -43,11 +44,13 @@ src/
     instance.ts       # Seeded random instances (asymmetric or symmetric)
     mst.ts            # Kruskal minimum spanning tree
     random.ts         # Deterministic PRNG (mulberry32)
+    resistance.ts     # Weighted Laplacian, effective resistance, Wilson's sampler
     thinness.ts       # Cut evaluation, exhaustive worst-cut search, thinness
   chapters/
     atsp/             # Chapter: problem definition, complexity, runtime chart
     circulation/      # Chapter: thin-tree rounding, Hoffman's theorem, tree comparison
     relaxation/       # Chapter: Held-Karp LP with live in-browser solve
+    resistance/       # Chapter: effective resistance and Wilson sampling
     thinness/         # Chapter: cuts, thinness, unweighted and shadow explorers
     trees/            # Chapter: Christofides recipe on a draggable instance
   components/
