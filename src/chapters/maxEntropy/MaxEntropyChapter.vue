@@ -45,11 +45,11 @@ const sectionMotion = computed(() => ({
         that uniquely determine the random spanning tree?
       </p>
       <p>
-        It does not. On any graph larger than a triangle, many different probability
-        distributions over spanning trees produce the <em>exact same</em> individual
-        edge probabilities. Yet those distributions can behave very differently across
-        a cut, because they couple edges in different ways. Look at two distributions
-        on a four-vertex diamond (a 4-cycle plus one diagonal, 8 spanning trees in all):
+        In general, edge inclusion probabilities do not uniquely determine a
+        probability distribution over spanning trees. Different distributions can share
+        identical marginals while exhibiting different dependencies between edges, and
+        consequently behave very differently across a cut. Look at two distributions on
+        a four-vertex diamond (a 4-cycle plus one diagonal, 8 spanning trees in all):
       </p>
       <EntropyDiamondFigure />
 
@@ -111,9 +111,9 @@ const sectionMotion = computed(() => ({
         edges with <MathExpression expr="z_e = 0" /> and work on the
         <strong>positive support</strong>
         <MathExpression expr="G_+ = (V, E_+)" /> where
-        <MathExpression expr="z_e > 0" />. For any subset
-        <MathExpression expr="S \subset V" /> with
-        <MathExpression expr="|S| \ge 2" />, every vertex in
+        <MathExpression expr="z_e > 0" />. For any proper subset
+        <MathExpression expr="S \subsetneq V" /> with
+        <MathExpression expr="2 \le |S| \le n - 1" />, every vertex in
         <MathExpression expr="S" /> has degree <MathExpression expr="2" /> in
         <MathExpression expr="z" />, and every proper cut carries at least
         <MathExpression expr="z(\delta(S)) \ge 2" />. Summing the degrees of vertices
@@ -127,10 +127,12 @@ const sectionMotion = computed(() => ({
       />
       <p>
         Multiplying by <MathExpression expr="1 - 1/n" /> makes every internal-edge
-        inequality strict:
-        <MathExpression expr="p(E(S)) \le (1 - 1/n)(|S| - 1) < |S| - 1" />, while
-        <MathExpression expr="p_e > 0" /> on every edge of
-        <MathExpression expr="E_+" /> and <MathExpression expr="p(E_+) = n - 1" />.
+        inequality for <MathExpression expr="2 \le |S| \le n - 1" /> strict:
+        <MathExpression expr="p(E(S)) \le (1 - 1/n)(|S| - 1) < |S| - 1" />. Meanwhile,
+        singleton sets (<MathExpression expr="|S| = 1" />) trivially satisfy the
+        equality <MathExpression expr="p(E(S)) = 0 = |S| - 1" />, every edge of
+        <MathExpression expr="E_+" /> has <MathExpression expr="p_e > 0" />, and the
+        full vertex set satisfies the equality <MathExpression expr="p(E_+) = n - 1" />.
         By Edmonds' spanning-tree polytope theorem, this places
         <MathExpression expr="p" /> strictly in the <strong>relative interior</strong>
         of <MathExpression expr="\mathcal{P}_{\mathrm{ST}}(G_+)" /> (relative to the
@@ -279,7 +281,7 @@ const sectionMotion = computed(() => ({
       </details>
 
       <p>
-        Compare two iterative fitting algorithms live below on our eight-city ATSP
+        Compare two iterative fitting algorithms below on our eight-city ATSP
         shadow <MathExpression expr="p = (1 - 1/n)z" /> (or a skewed 2x4 grid):
         <strong>log-gradient descent</strong>
         (<MathExpression expr="\gamma_e \leftarrow \gamma_e - \eta (q_e - p_e)" />) and

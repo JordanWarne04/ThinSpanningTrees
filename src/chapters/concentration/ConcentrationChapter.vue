@@ -219,34 +219,47 @@ const sectionMotion = computed(() => ({
             expr="\sum_{k=1}^{\infty} n^{2(k+1)} \left(\frac{e}{\alpha}\right)^{\alpha k} \;=\; n^2 \sum_{k=1}^{\infty} \left(n^2 \left(\frac{e}{\alpha}\right)^\alpha\right)^k."
           />
           <p>
-            To make this sum <MathExpression expr="o(1)" /> (in particular less than
-            <MathExpression expr="1/2" />), it suffices to require
-            <MathExpression expr="(\alpha / e)^\alpha \ge 4 n^3" />. Taking natural
-            logarithms of both sides gives
+            Set <MathExpression expr="r := n^2 (e / \alpha)^\alpha" />. Because of the
+            leading <MathExpression expr="n^2" /> factor in front of the geometric
+            series, we require <MathExpression expr="r \le \frac{1}{4 n^3}" />
+            (equivalently <MathExpression expr="(\alpha / e)^\alpha \ge 4 n^5" />).
+            Then for every <MathExpression expr="n \ge 2" />, the total failure
+            probability across all cuts is at most
           </p>
           <MathExpression
             block
-            expr="\alpha (\ln \alpha - 1) \;\ge\; 3 \ln n + \ln 4."
+            expr="n^2 \sum_{k=1}^{\infty} r^k \;=\; \frac{n^2 r}{1 - r} \;\le\; \frac{1/(4n)}{1 - 1/(4n^3)} \;<\; \frac{1}{2n} \;=\; o(1)."
           />
           <p>
-            Try <MathExpression expr="\alpha = \frac{c \ln n}{\ln \ln n}" /> for a
-            constant <MathExpression expr="c > 3" />. Taking the logarithm of
+            Taking natural logarithms of
+            <MathExpression expr="(\alpha / e)^\alpha \ge 4 n^5" /> gives
+          </p>
+          <MathExpression
+            block
+            expr="\alpha (\ln \alpha - 1) \;\ge\; 5 \ln n + \ln 4."
+          />
+          <p>
+            Choose <MathExpression expr="\alpha = \frac{C \ln n}{\ln \ln n}" /> for any
+            constant <MathExpression expr="C > 5" />. Taking the logarithm of
             <MathExpression expr="\alpha" /> gives
           </p>
           <MathExpression
             block
-            expr="\ln \alpha \;=\; \ln \ln n - \ln \ln \ln n + \ln c."
+            expr="\ln \alpha \;=\; \ln \ln n - \ln \ln \ln n + \ln C."
           />
           <p>
             Multiplying by <MathExpression expr="\alpha" />, the leading term is
           </p>
           <MathExpression
             block
-            expr="\alpha (\ln \alpha - 1) \;=\; c \ln n \cdot \left(1 - \frac{\ln \ln \ln n + 1 - \ln c}{\ln \ln n}\right),"
+            expr="\alpha (\ln \alpha - 1) \;=\; C \ln n \cdot \left(1 - \frac{\ln \ln \ln n + 1 - \ln C}{\ln \ln n}\right),"
           />
           <p>
-            which exceeds <MathExpression expr="3 \ln n + \ln 4" /> for all sufficiently
-            large <MathExpression expr="n" />. Hence
+            Since <MathExpression expr="C > 5" /> and the bracketed factor approaches
+            <MathExpression expr="1" /> as <MathExpression expr="n \to \infty" />, this
+            asymptotic choice satisfies
+            <MathExpression expr="\alpha(\ln \alpha - 1) \ge 5 \ln n + \ln 4" /> for
+            all sufficiently large <MathExpression expr="n" />. Hence
             <MathExpression expr="\alpha = O(\log n / \log \log n)" /> suffices.
           </p>
           <p>
@@ -277,7 +290,11 @@ const sectionMotion = computed(() => ({
             <MathExpression expr="< 1/2" />), a single sampled tree is simultaneously
             <MathExpression expr="O(\log n / \log \log n)" />-thin and has
             <MathExpression expr="\beta \le 2" /> with probability at least
-            <MathExpression expr="1/2 - o(1) > 0" />.
+            <MathExpression expr="1/2 - o(1) > 0" />. Repeating the sampling
+            independently <MathExpression expr="t" /> times and keeping the shortest
+            resulting ATSP tour boosts the success probability to
+            <MathExpression expr="1 - (1/2 + o(1))^t" />, turning existence into a
+            high-probability polynomial-time randomised algorithm.
           </p>
         </div>
       </details>

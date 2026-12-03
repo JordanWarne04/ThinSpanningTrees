@@ -11,6 +11,8 @@ import {
 import { buildHeldKarpLp, extractArcs } from '@/algorithms/heldKarpLp'
 import { generateInstance, metricClosure, type Point } from '@/algorithms/instance'
 import { fitMaxEntropyMarginals, scaleShadowToTreePolytope, type TargetEdge } from '@/algorithms/maxEntropy'
+import { mulberry32 } from '@/algorithms/random'
+import { wilsonSample } from '@/algorithms/resistance'
 import { spanningTreeByWeight, symmetrizedShadow, thinness, type WeightedEdge } from '@/algorithms/thinness'
 import { RING_EDGES, RING_POINTS } from '@/chapters/thinness/ringGraph'
 import { Button } from '@/components/ui/button'
@@ -101,6 +103,7 @@ type SolverState = 'solving' | 'done' | 'unsupported' | 'error'
 const sourceId = ref<SourceId>('atsp-shadow')
 const sampleSize = ref<number>(100)
 const seed = ref(42)
+const scatterTreeMode = ref<'single' | 'best'>('single')
 const solverState = ref<SolverState>('solving')
 const errorMessage = ref('')
 
@@ -142,7 +145,9 @@ const experiment = computed<{
   greedyThinness: number
   bfsThinness: number
   bins: ThinnessBin[]
-  cutPoints: CutScatterPoint[]
+  singleDrawThinness: number
+  singleCutPoints: CutScatterPoint[]
+  bestCutPoints: CutScatterPoint[]
 } | null>(() => {
   const data = activeData.value
   if (!data) {
@@ -190,7 +195,11 @@ const experiment = computed<{
     randomMstPct: (countIn(randomMst.values, label) / sampleSize.value) * 100,
   }))
 
-  const cutPoints = allCutRatios(maxEntropy.bestTree, data.reference, CITY_COUNT)
+  // Independent single draw (seed + 10000) to avoid best-of-N selection bias in FIG. 27.
+  const singleDraw = wilsonSample(CITY_COUNT, data.fitted, mulberry32(seed.value + 10_000))
+  const singleDrawThinness = thinness(singleDraw, data.reference, CITY_COUNT)
+  const singleCutPoints = allCutRatios(singleDraw, data.reference, CITY_COUNT)
+  const bestCutPoints = allCutRatios(maxEntropy.bestTree, data.reference, CITY_COUNT)
 
   return {
     maxEntropy,
@@ -199,7 +208,9 @@ const experiment = computed<{
     greedyThinness,
     bfsThinness,
     bins,
-    cutPoints,
+    singleDrawThinness,
+    singleCutPoints,
+    bestCutPoints,
   }
 })
 
@@ -427,11 +438,12 @@ onBeforeUnmount(() => {
       </div>
 
       <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Exact thinness is computed across all 127 cuts for each of the {{ sampleSize }}
-        independent draws per randomised method (seed {{ seed }}). On these three small
-        tested instances, maximum-entropy sampling shifts the mean thinness below uniform
-        sampling and random MSTs, though outcomes depend on the graph structure and should
-        not be over-generalised from 8-vertex graphs alone.
+        Exact thinness is evaluated across all 127 cuts for each of the {{ sampleSize }}
+        independent draws per randomised method (seed {{ seed }}). Here Random MST denotes
+        Kruskal's minimum spanning tree on i.i.d. Uniform(0, 1) edge weights. Note the
+        distinction between single-sample behaviour (mean, median, and 95th percentile)
+        and best-of-N selection (min α). Findings are specific to these 8-vertex test
+        instances and do not imply universal superiority of any sampler across all graphs.
       </p>
     </template>
 
@@ -456,17 +468,38 @@ onBeforeUnmount(() => {
       <span>FIG. 27</span>
       <span>CUT WEIGHT VERSUS OVERLOAD RATIO</span>
     </div>
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <span class="text-xs text-muted-foreground">Tree plotted:</span>
+      <Button
+        variant="outline"
+        size="sm"
+        :aria-pressed="scatterTreeMode === 'single'"
+        :class="scatterTreeMode === 'single' ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary' : ''"
+        @click="scatterTreeMode = 'single'"
+      >
+        Single independent sample (unbiased)
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        :aria-pressed="scatterTreeMode === 'best'"
+        :class="scatterTreeMode === 'best' ? 'border-foreground/40 bg-secondary text-foreground' : ''"
+        @click="scatterTreeMode = 'best'"
+      >
+        Best of {{ sampleSize }} draws (selected)
+      </Button>
+    </div>
     <CutOverloadScatterChart
       class="mt-3"
-      :points="experiment.cutPoints"
+      :points="scatterTreeMode === 'single' ? experiment.singleCutPoints : experiment.bestCutPoints"
       :expected-ratio="1 - 1 / CITY_COUNT"
-      :thinness-value="experiment.maxEntropy.min"
+      :thinness-value="scatterTreeMode === 'single' ? experiment.singleDrawThinness : experiment.maxEntropy.min"
     />
     <figcaption class="mt-3 text-xs leading-relaxed text-muted-foreground">
-      All 127 proper cuts of the thinnest sampled tree above. Notice the funnel shape
-      predicted by the Chernoff + Karger argument: large cuts (high z(δ(S))) cluster
-      tightly around the expected ratio 1 - 1/n = 0.875, while the largest overload
-      ratios occur exclusively on the smallest cuts.
+      All 127 proper cuts of a single independent maximum-entropy draw (seed {{ seed + 10000 }},
+      avoiding best-of-N selection bias; toggle above to compare with the thinnest selected
+      tree). Large cuts cluster tightly around the expected ratio 1 - 1/n = 0.875, while
+      the largest overload ratios occur on the smallest cuts.
     </figcaption>
   </figure>
 </template>

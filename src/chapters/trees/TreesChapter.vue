@@ -113,10 +113,11 @@ const sectionMotion = computed(() => ({
         up odd corners with a matching has no directed counterpart. A spanning tree can
         be oriented, but nothing guarantees its in- and out-degrees line up; repairing
         the imbalance means adding a directed <em>circulation</em> on top of the tree,
-        and for an arbitrary tree that circulation can be ruinously expensive. It is
-        cheap precisely when the tree, on every cut, uses few edges compared to what
-        the fractional shadow <MathExpression expr="x^*" /> ships across that cut.
-        That property has a name: thinness. It is the subject of the next chapter.
+        and for an arbitrary tree that circulation can be ruinously expensive. The
+        augmentation bill is guaranteed to stay bounded whenever the tree, on every cut,
+        uses few edges compared to what the fractional shadow
+        <MathExpression expr="x^*" /> ships across that cut. That property has a name:
+        thinness. It is the subject of the next chapter.
       </p>
     </div>
   </motion.section>

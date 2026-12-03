@@ -136,9 +136,9 @@ const sectionMotion = computed(() => ({
         across any cut than the cheap shadow can support there.
       </p>
       <p>
-        The explorer below runs on the eight-city instance from chapter 04, solving
-        its Held-Karp LP live in your browser and comparing a tree grown along the
-        shadow's heaviest edges against one grown along its lightest.
+        The explorer below uses the eight-city instance from chapter 04, comparing a
+        spanning tree grown greedily along the shadow's heaviest edges against one grown
+        along its lightest.
       </p>
     </div>
 
@@ -146,17 +146,19 @@ const sectionMotion = computed(() => ({
 
     <div class="chapter-prose mt-10">
       <p>
-        Why is this the property worth chasing? Recall what broke in the directed
-        world: a tree can be oriented, but its in- and out-degrees will not balance,
-        and the repair means buying extra directed edges, a <em>circulation</em> on
-        top of the tree. Circulations are routed across cuts, and the shadow is
-        perfectly balanced across every one of them. If the tree burdens each cut by
-        at most <MathExpression expr="\alpha" /> times what the shadow ships through
-        it, there is hope that the repair bill stays within a factor of roughly
-        <MathExpression expr="\alpha" /> of the shadow's price, which the relaxation
-        already told us is below <MathExpression expr="\mathrm{OPT}" />. Whether that
-        hope survives contact with the mathematics, and how cheaply a thin tree can
-        actually be found, is the next chapter's story.
+        Why is thinness a <strong>sufficient</strong> condition for controlling the
+        repair cost (even if not strictly necessary)? Across any cut
+        <MathExpression expr="\delta(S)" />, the directional imbalance of an oriented
+        tree <MathExpression expr="\vec{T}" /> is
+        <MathExpression expr="\big|\,|\vec{T} \cap \delta^+(S)| - |\vec{T} \cap \delta^-(S)|\,\big|" />,
+        which can never exceed the total number of undirected tree crossings
+        <MathExpression expr="|T \cap \delta(S)|" />. Because the fractional shadow
+        <MathExpression expr="x^*" /> is balanced across every cut, bounding
+        <MathExpression expr="|T \cap \delta(S)| \le \alpha \cdot z(\delta(S))" />
+        guarantees that the repair bill stays within a factor of
+        <MathExpression expr="2\alpha" /> of the LP optimum, regardless of how
+        <MathExpression expr="T" /> is oriented. Chapter 07 turns that intuition into a
+        complete rounding algorithm and proof.
       </p>
     </div>
   </motion.section>

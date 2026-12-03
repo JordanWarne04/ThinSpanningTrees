@@ -315,11 +315,11 @@ onBeforeUnmount(() => {
     </p>
 
     <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-      Every entry is computed live (exact combinatorial thinness over all 127 cuts; numerical
-      generalised eigenvalue for spectral thinness; {{ sampleSize }} independent draws per
-      randomised method, seed {{ seed }}). Across every method and graph family, spectral
-      thinness is consistently larger than combinatorial thinness, illustrating the gap
-      between testing all real voltages and testing only 0/1 cuts.
+      Experimental verification on four 8-vertex graph families (exact combinatorial thinness
+      over all 127 cuts; numerical generalised eigenvalue for spectral thinness;
+      {{ sampleSize }} independent draws per randomised method, seed {{ seed }}). Across
+      every method and tested graph family, α_spec ≥ α_comb, illustrating the gap between
+      testing all real-valued voltage landscapes and testing only binary 0/1 cuts.
     </p>
   </div>
 </template>

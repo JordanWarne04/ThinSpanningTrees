@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
     </div>
 
     <p v-if="state === 'unsupported'" class="mt-6 text-sm text-muted-foreground">
-      The in-browser solver needs Web Worker support, which this environment does not provide.
+      The LP solver is unavailable in this environment.
     </p>
     <p v-else-if="state === 'error'" class="mt-6 text-sm text-destructive" role="alert">
       The solver failed: {{ errorMessage }}
@@ -161,19 +161,16 @@ onBeforeUnmount(() => {
     <p class="mt-5 text-xs leading-relaxed text-muted-foreground">
       Eight cities on a complete directed graph: every pair is joined by two roads, one
       in each direction (the faint arcs), and travelling uphill costs extra, so the costs
-      are asymmetric.
-      All 2⁸&nbsp;−&nbsp;2&nbsp;=&nbsp;254 cut constraints are enumerated and the LP is
-      solved exactly by GLPK compiled to WebAssembly, in a Web Worker, in your browser.
-      Only the roads the relaxation actually uses are drawn in full, labelled with their
-      cost. Dark arcs carry a full unit;
-      <span class="text-primary">terracotta arcs</span> show the fraction they carry
-      times their cost. The soft band is the true optimal tour, found by branch and
-      bound, a luxury that exists only at this size. Note that the band and the arrows
-      answer different questions: the arrows show where the relaxation places its
-      fractions, while the band may travel roads the relaxation left empty. That
-      disagreement is exactly the gap. Fairness note: on most random instances this
-      small, the relaxation finds a genuine tour outright, so the instances here are
-      drawn from a curated set where it genuinely hedges.
+      are asymmetric. All 2⁸&nbsp;−&nbsp;2&nbsp;=&nbsp;254 cut constraints are enumerated
+      and the Held-Karp LP is solved numerically by the simplex method. Only the roads the
+      relaxation uses are drawn in full, labelled with their cost. Dark arcs carry a full
+      unit; <span class="text-primary">terracotta arcs</span> show the fraction they carry
+      times their cost. The soft band is the optimal tour found by branch and bound. Note
+      that the band and the arrows answer different questions: the arrows show where the
+      relaxation places its fractions, while the band may travel roads the relaxation left
+      empty. That disagreement is the integrality gap. Because most random 8-city instances
+      have integral LP optima, the instances cycled here are drawn from fixed seeds with
+      fractional optima.
     </p>
   </div>
 </template>

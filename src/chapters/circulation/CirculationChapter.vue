@@ -50,8 +50,8 @@ const sectionMotion = computed(() => ({
         <strong>directed circulation</strong> containing the tree.
       </p>
       <p>
-        Step through the entire pipeline below on the metric closure of our eight-city
-        instance from chapter 04. Everything is computed live in your browser.
+        Step through the full rounding pipeline below on the metric closure of our
+        eight-city instance from chapter 04.
       </p>
     </div>
 
@@ -61,10 +61,11 @@ const sectionMotion = computed(() => ({
       <p>
         Why can we guarantee that the augmentation bill will not grow arbitrarily large
         relative to the LP optimum? Return to the fence picture. Across any cut
-        <MathExpression expr="\delta(S)" />, the oriented tree can create at most
-        <MathExpression expr="|T \cap \delta(S)|" /> unmatched crossings. Since
+        <MathExpression expr="\delta(S)" />, the directional imbalance of the oriented
+        tree <MathExpression expr="\vec{T}" /> is bounded above by its total number of
+        undirected crossings <MathExpression expr="|T \cap \delta(S)|" />. Since
         <MathExpression expr="T" /> is <MathExpression expr="\alpha" />-thin against
-        the symmetrized shadow <MathExpression expr="z(u, v) = x^*_{uv} + x^*_{vu}" />,
+        the symmetrised shadow <MathExpression expr="z(u, v) = x^*_{uv} + x^*_{vu}" />,
         that debt is at most <MathExpression expr="\alpha \cdot z(\delta(S))" />.
         Meanwhile, the fractional shadow <MathExpression expr="x^*" /> is balanced at
         every city, so it sends equal traffic out of <MathExpression expr="S" /> and

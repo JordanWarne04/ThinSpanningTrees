@@ -28,7 +28,7 @@ const reducedMotion = usePreferredReducedMotion()
         Asymmetric Travelling Salesman Problem.
       </p>
       <p class="hero-note">
-        An interactive scientific article in the making.
+        An interactive scientific article.
       </p>
       <div class="mt-9 flex flex-wrap items-center gap-5">
         <Button as-child class="h-12 gap-5 rounded-md bg-foreground px-5 text-background hover:bg-foreground/85">

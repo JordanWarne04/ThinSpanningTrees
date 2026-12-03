@@ -81,11 +81,22 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
         />
       </div>
       <p>
-        When <MathExpression expr="c(u, v) = c(v, u)" /> for every pair, this is the classical
-        symmetric TSP, so ATSP is at least as hard. The asymmetry is not a technicality: it breaks
-        the geometric structure that classical tools rely on, and for decades it kept the best
-        approximation guarantees far behind the symmetric case. Thin spanning trees are the idea
-        that eventually broke that barrier. But first, let's see why brute force is hopeless.
+        Throughout this article we study <strong>metric ATSP</strong>, where travel
+        costs satisfy the <strong>directed triangle inequality</strong>:
+        <MathExpression expr="c(u, w) \le c(u, v) + c(v, w)" /> for all cities
+        <MathExpression expr="u, v, w" /> (taking a detour through an intermediate city
+        is never cheaper than going directly). Without this assumption, no polynomial-time
+        algorithm can approximate ATSP within any polynomial factor unless
+        <MathExpression expr="\mathrm{P} = \mathrm{NP}" />. Equivalently, metric ATSP
+        asks for a shortest closed walk visiting every city at least once, because
+        repeated visits can always be shortcut without increasing cost.
+      </p>
+      <p>
+        When <MathExpression expr="c(u, v) = c(v, u)" /> for every pair, this reduces to
+        classical symmetric TSP, so ATSP is at least as hard. The asymmetry breaks the
+        undirected parity structure that classical tools rely on, and for decades kept
+        the best approximation guarantees far behind the symmetric case. Before turning
+        to relaxations and spanning trees, let us see why exact enumeration fails.
       </p>
     </div>
   </motion.section>
@@ -105,13 +116,15 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
         ATSP is NP-hard: nobody knows a polynomial-time algorithm, and its decision version is
         NP-complete. The naive attack fixes a home city and tries every ordering of the rest:
         <MathExpression expr="(n-1)!" /> tours, each costing <MathExpression expr="n" /> additions.
-        The best known exact algorithm, Held-Karp dynamic programming from 1962, needs
+        The classical exact algorithm, Held-Karp dynamic programming from 1962, needs
         <MathExpression expr="\Theta(n^2 \, 2^n)" /> steps, an enormous improvement that is
         still exponential.
       </p>
       <p>
-        How bad is factorial growth, concretely? Assume a current desktop CPU performing
-        <MathExpression expr="10^{10}" /> simple operations per second across all its cores.
+        How steep is factorial growth in practice? As an illustrative order-of-magnitude
+        model, suppose a machine performs <MathExpression expr="10^{10}" /> simple
+        operations per second (ignoring pruning heuristics used by modern branch-and-cut
+        solvers):
       </p>
     </div>
 
@@ -122,9 +135,9 @@ const heldKarpTime = computed(() => durationParts(estimatedSeconds(heldKarpOpera
       </div>
       <BruteForceChart />
       <figcaption class="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Estimated wall-clock time to solve ATSP exactly, assuming
-        10<sup>10</sup> operations per second. The vertical axis is logarithmic:
-        each gridline step multiplies the time by a thousand.
+        Illustrative wall-clock estimates for naive enumeration and Held-Karp dynamic
+        programming, assuming 10<sup>10</sup> operations per second. The vertical axis
+        is logarithmic: each gridline step multiplies the time by a thousand.
       </figcaption>
     </figure>
 

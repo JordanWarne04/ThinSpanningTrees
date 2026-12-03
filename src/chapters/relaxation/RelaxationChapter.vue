@@ -52,8 +52,17 @@ const sectionMotion = computed(() => ({
         />
       </div>
       <p>
+        Notice why the second family of constraints is essential. Requiring only
+        <MathExpression expr="\sum_{v \ne u} x_{uv} = \sum_{v \ne u} x_{vu} = 1" /> at
+        every city would allow <strong>disconnected cycle covers</strong> (for example,
+        two separate four-city loops instead of one eight-city tour). The cut
+        constraints <MathExpression expr="\sum_{u \in S, v \notin S} x_{uv} \ge 1" />
+        eliminate all such subtours by forcing at least one unit of flow to leave every
+        non-empty proper subset <MathExpression expr="S" />.
+      </p>
+      <p>
         There are <MathExpression expr="2^n - 2" /> of those cut constraints, and yet
-        this program is solvable in polynomial time. Given any candidate
+        this linear program is solvable in polynomial time. Given any candidate
         <MathExpression expr="x" />, a minimum-cut computation either certifies that all
         cuts are satisfied or exhibits a violated one, and that separation routine is all
         the ellipsoid method needs. Since every tour satisfies the constraints, the LP

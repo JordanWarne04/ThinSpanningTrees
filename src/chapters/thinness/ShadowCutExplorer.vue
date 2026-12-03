@@ -71,12 +71,11 @@ onBeforeUnmount(() => {
     :trees="trees"
     weighted
     :initial-selection="[2, 6]"
-    caption="The eight cities and fractional shadow from the relaxation chapter, solved
-      again in your browser just now. Edge weights are the shadow's symmetrized mass,
-      x(u,v) plus x(v,u); labels mark fractional edges. One tree is grown greedily along
-      the shadow's heaviest edges, the other along its lightest. Their thinness differs
-      accordingly: the shadow can support a tree that follows it, and punishes one that
-      does not."
+    caption="The eight cities and fractional shadow from chapter 04. Edge weights are the
+      shadow's symmetrised mass, x(u,v) + x(v,u); labels mark fractional edges. One tree
+      is grown greedily along the shadow's heaviest edges, the other along its lightest.
+      Click cities to test individual cuts, or click Worst cut to find the global thinness
+      over all 127 cuts."
   />
   <div v-else class="figure-panel">
     <div class="figure-label" aria-hidden="true">
@@ -87,7 +86,7 @@ onBeforeUnmount(() => {
       Solving the relaxation to obtain the shadow…
     </p>
     <p v-else-if="state === 'unsupported'" class="mt-5 text-sm text-muted-foreground">
-      The in-browser solver needs Web Worker support, which this environment does not provide.
+      The LP solver is unavailable in this environment.
     </p>
     <p v-else class="mt-5 text-sm text-destructive" role="alert">
       The solver failed: {{ errorMessage }}

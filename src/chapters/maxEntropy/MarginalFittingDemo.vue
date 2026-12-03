@@ -495,7 +495,7 @@ onBeforeUnmount(() => {
       </details>
 
       <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Both algorithms minimize the same convex dual objective from the chosen starting
+        Both algorithms minimise the same convex dual objective from the chosen starting
         condition. Because the dual is convex with a unique zero-mean minimiser on the
         positive support, different starting seeds and update rules converge numerically
         to the same conductances λ* and Shannon entropy H(μ*) (to within the stopping

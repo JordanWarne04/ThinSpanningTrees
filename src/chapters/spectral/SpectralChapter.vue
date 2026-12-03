@@ -3,6 +3,7 @@ import { usePreferredReducedMotion } from '@vueuse/core'
 import { motion } from 'motion-v'
 import { computed } from 'vue'
 import MathExpression from '@/components/math/MathExpression.vue'
+import LadderCutCasesFigure from './LadderCutCasesFigure.vue'
 import LadderInspector from './LadderInspector.vue'
 import LadderScalingChart from './LadderScalingChart.vue'
 import SpectralComparisonDemo from './SpectralComparisonDemo.vue'
@@ -167,10 +168,34 @@ const sectionMotion = computed(() => ({
         <strong>total rung conductance</strong> crossing between the outer and inner
         rings remains constant:
         <MathExpression expr="m \cdot (2/m) = 2" />. Every vertex has weighted degree
-        <MathExpression expr="2(1 - 1/m) + 2/m = 2" /> and every cut has weight at
-        least <MathExpression expr="2" />, making <MathExpression expr="z" /> an exact
-        valid Held-Karp LP solution.
+        <MathExpression expr="2(1 - 1/m) + 2/m = 2" />, and a three-case check confirms
+        that every proper cut <MathExpression expr="\delta(S)" /> carries weight at
+        least <MathExpression expr="2" /> (making <MathExpression expr="z" /> an exact
+        valid Held-Karp solution):
       </p>
+      <ul class="flex flex-col gap-1.5 pl-5 text-[15px] leading-7 text-muted-foreground list-disc">
+        <li>
+          <strong class="text-foreground">Neither ring is split:</strong>
+          <MathExpression expr="S" /> is one full ring, so all
+          <MathExpression expr="m" /> rungs cross <MathExpression expr="\delta(S)" />,
+          contributing <MathExpression expr="m \cdot (2/m) = 2" />.
+        </li>
+        <li>
+          <strong class="text-foreground">Exactly one ring is split:</strong>
+          at least <MathExpression expr="2" /> rail edges of the split ring and at
+          least <MathExpression expr="1" /> rung cross
+          <MathExpression expr="\delta(S)" />, contributing at least
+          <MathExpression expr="2(1 - 1/m) + 2/m = 2" />.
+        </li>
+        <li>
+          <strong class="text-foreground">Both rings are split:</strong>
+          at least <MathExpression expr="2" /> rail edges in each ring cross
+          <MathExpression expr="\delta(S)" />, contributing at least
+          <MathExpression expr="4(1 - 1/m) \ge 2" /> for all
+          <MathExpression expr="m \ge 2" />.
+        </li>
+      </ul>
+      <LadderCutCasesFigure />
       <p>
         Now inspect the simple <strong>U-tree</strong> (outer path + inner path + one
         connecting rung). Try both binary 0/1 cuts and smooth voltage landscapes below,

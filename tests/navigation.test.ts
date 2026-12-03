@@ -14,7 +14,7 @@ describe('table of contents', () => {
 
     const toc = wrapper.get('aside nav[aria-label="Table of contents"]')
     const links = toc.findAll('a')
-    expect(links.length).toBeGreaterThanOrEqual(5)
+    expect(links).toHaveLength(13)
     for (const link of links) {
       const href = link.attributes('href')!
       expect(document.querySelector(href)).not.toBeNull()

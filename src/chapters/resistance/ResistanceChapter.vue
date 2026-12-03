@@ -292,7 +292,7 @@ function resetWeights(): void {
         <div class="mt-4 flex flex-col gap-3 text-muted-foreground">
           <p>
             Let <MathExpression expr="Z(\lambda) = \sum_{T} \prod_{f \in T} \lambda_f" />
-            be the normalizing sum over all spanning trees. Differentiating
+            be the normalising sum over all spanning trees. Differentiating
             <MathExpression expr="\log Z(\lambda)" /> with respect to one conductance
             <MathExpression expr="\lambda_e" /> isolates the trees that contain
             <MathExpression expr="e" />:
@@ -363,9 +363,9 @@ function resetWeights(): void {
       </details>
 
       <p>
-        Notice the distinction between exact mathematics and browser computation:
+        Notice the distinction between exact mathematics and numerical computation:
         Kirchhoff's formula and Foster's sum are exact identities, whereas in the
-        interactive explorer below <MathExpression expr="L_\lambda^+" /> is computed
+        interactive explorer below <MathExpression expr="L_\lambda^+" /> is evaluated
         numerically in floating-point arithmetic (we display the numerical residuals
         alongside the exact targets). Click any edge across the four graph families to
         tune its conductance, or switch to <strong>Current flow</strong> to inspect the
@@ -401,7 +401,7 @@ function resetWeights(): void {
         until every city is connected.
       </p>
       <p>
-        Explore Wilson's algorithm live below on the exact graph and conductances from
+        Explore Wilson's algorithm below on the exact graph and conductances from
         FIG. 17. Watch loop erasure happen one step at a time, or switch to
         <strong>Batch convergence</strong> to run hundreds of independent draws and
         track how the Monte Carlo error decays at the expected

@@ -30,10 +30,10 @@ const CITY_COUNT = 8
 
 const STEPS = [
   { label: '1. LP shadow', summary: 'Solve the Held-Karp LP on the metric closure of our eight-city instance. Dark arcs carry 1; terracotta arcs carry 0.5.' },
-  { label: '2. Spanning tree', summary: 'Pick a spanning tree T and measure its thinness alpha against the symmetrized shadow z(u, v) = x*(u, v) + x*(v, u).' },
-  { label: '3. Orient cheapest', summary: 'Direct every tree edge in whichever direction costs less, producing an oriented spanning tree with cost beta times LP.' },
+  { label: '2. Spanning tree', summary: 'Pick a spanning tree T and measure its thinness α against the symmetrised shadow z(u, v) = x*(u, v) + x*(v, u).' },
+  { label: '3. Orient cheapest', summary: 'Direct every tree edge in whichever direction costs less, producing an oriented spanning tree with cost β times LP.' },
   { label: '4. Imbalance', summary: 'At each city, compare outgoing minus incoming tree arcs. Positive badges have excess departures; negative badges have excess arrivals.' },
-  { label: '5. Circulation', summary: 'Solve the min-cost circulation LP with GLPK, keeping every tree arc. Total unimodularity yields integer augmentation arcs (dashed terracotta).' },
+  { label: '5. Circulation', summary: 'Solve the uncapacitated minimum-cost circulation LP containing every tree arc. Total unimodularity ensures an integral optimal basic solution (dashed terracotta).' },
   { label: '6. Eulerian walk', summary: 'Every city now has equal in-degree and out-degree, so a directed Eulerian circuit visits every city and traverses every arc once.' },
   { label: '7. Shortcut tour', summary: 'Walk the circuit and skip already-visited cities. By the directed triangle inequality, shortcutting can only reduce total cost.' },
 ] as const
@@ -335,19 +335,19 @@ onBeforeUnmount(() => {
       </dl>
 
       <p class="mt-5 text-xs leading-relaxed text-muted-foreground">
-        Computed live on the metric closure of the eight-city instance from chapter 04
+        Evaluated on the metric closure of the eight-city instance from chapter 04
         (LP optimum {{ lpOpt.toFixed(1) }}, exact optimal tour {{ exactOpt.cost }}).
-        The circulation LP admits an integral optimal basic solution. GLPK computes it
-        numerically, and integrality is verified.
+        The circulation LP admits an integral optimal basic solution, solved numerically
+        by the simplex method with integrality verified.
       </p>
     </template>
 
     <template v-else>
       <p v-if="state === 'solving'" class="mt-5 text-sm text-muted-foreground" role="status">
-        Solving the Held-Karp LP and min-cost circulations in your browser…
+        Solving the Held-Karp LP and minimum-cost circulations…
       </p>
       <p v-else-if="state === 'unsupported'" class="mt-5 text-sm text-muted-foreground">
-        The in-browser solver needs Web Worker support, which this environment does not provide.
+        The LP solver is unavailable in this environment.
       </p>
       <p v-else class="mt-5 text-sm text-destructive" role="alert">
         The solver failed: {{ errorMessage }}
