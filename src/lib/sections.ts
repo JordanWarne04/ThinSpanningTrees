@@ -17,4 +17,5 @@ export const SECTIONS: ArticleSection[] = [
   { id: 'circulation', number: '07', title: 'Making ends meet' },
   { id: 'resistance', number: '08', title: 'What electricity knows' },
   { id: 'max-entropy', number: '09', title: 'Leaving it to chance' },
+  { id: 'concentration', number: '10', title: 'A little luck, everywhere' },
 ]

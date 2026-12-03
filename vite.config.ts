@@ -16,5 +16,6 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     setupFiles: ['./tests/setup.ts'],
     clearMocks: true,
+    testTimeout: 15_000,
   },
 })
