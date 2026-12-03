@@ -8,6 +8,7 @@ import ConcentrationChapter from '@/chapters/concentration/ConcentrationChapter.
 import MaxEntropyChapter from '@/chapters/maxEntropy/MaxEntropyChapter.vue'
 import RelaxationChapter from '@/chapters/relaxation/RelaxationChapter.vue'
 import ResistanceChapter from '@/chapters/resistance/ResistanceChapter.vue'
+import SpectralChapter from '@/chapters/spectral/SpectralChapter.vue'
 import ThinnessChapter from '@/chapters/thinness/ThinnessChapter.vue'
 import TreesChapter from '@/chapters/trees/TreesChapter.vue'
 import LandingPage from '@/components/landing/LandingPage.vue'
@@ -80,6 +81,7 @@ onKeyStroke(['ArrowRight', 'ArrowLeft'], (event) => {
         <ResistanceChapter />
         <MaxEntropyChapter />
         <ConcentrationChapter />
+        <SpectralChapter />
       </main>
       <aside v-if="!presenting" class="toc-rail hidden xl:block">
         <div class="sticky top-10">

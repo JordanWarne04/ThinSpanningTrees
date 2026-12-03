@@ -11,6 +11,7 @@ const props = defineProps<{
 
 const html = computed(() => katex.renderToString(props.expr, {
   displayMode: props.block,
+  output: 'html',
   throwOnError: false,
 }))
 </script>
